@@ -1820,6 +1820,7 @@
           <button class="btn" type="button" data-html-preset="couleurs">2. Couleurs</button>
           <button class="btn" type="button" data-html-preset="images">3. Images &amp; attributs</button>
           <button class="btn" type="button" data-html-preset="complet">4. Modèle complet (exercice5.htm)</button>
+          <button class="btn" type="button" data-html-preset="cssBonus">5. Bonus CSS (&lt;style&gt;)</button>
           <button class="btn primary-html" type="button" id="copy-html-btn">Copier le code HTML</button>
           <span class="copy-feedback" id="copy-html-msg" aria-live="polite"></span>
         </div>
@@ -1840,7 +1841,7 @@
       <div class="panel">
         <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
           <h3 style="margin:0;">Exercices pratiques — Mets les mains dans le code !</h3>
-          <span class="mini-status" id="ex-progress-badge">0 / 7 complétés</span>
+          <span class="mini-status" id="ex-progress-badge">0 / 8 complétés</span>
         </div>
 
         <!-- Exercice 1 : Page Source & Inspect -->
@@ -1986,6 +1987,81 @@
                 <button class="btn primary-html" type="button" id="copy-ex5-btn">Copier un modèle prêt pour exercice5.htm</button>
                 <div class="copy-feedback" id="copy-ex5-msg" style="margin-top:0.35rem;" aria-live="polite"></div>
               </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exercice BONUS : CSS -->
+        <div class="exercise-card" style="background:var(--html-soft);">
+          <div class="exercise-head">
+            <div>
+              <span class="exercise-badge" style="background:var(--html); color:#FFFFFF;">EXERCICE BONUS · CSS</span>
+              <strong>Styliser ta page comme un pro avec une balise &lt;style&gt;</strong>
+            </div>
+            <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+              <input type="checkbox" class="ex-check" data-ex="ex-bonus-css"> Fait !
+            </label>
+          </div>
+          <p style="margin:0 0 0.6rem; color:var(--ink-muted); font-size:0.9rem;">
+            Plutôt que de répéter <code>style="..."</code> sur chaque balise HTML, le <strong>CSS</strong> te permet de regrouper toutes tes règles de design (couleurs, polices, cartes arrondies, effets au survol <code>:hover</code>) au même endroit dans une balise <code>&lt;style&gt;</code> !
+          </p>
+          <ol class="step-list">
+            <li>Clique sur <strong>Charger le modèle BONUS CSS</strong> ci-dessous (ou explore la page W3Schools <a class="w3-link" href="https://www.w3schools.com/html/html_css.asp" target="_blank" rel="noopener noreferrer">HTML Styles - CSS ↗</a> et <a class="w3-link" href="https://www.w3schools.com/css/css_intro.asp" target="_blank" rel="noopener noreferrer">Introduction au CSS ↗</a>).</li>
+            <li>Modifie la couleur du fond (<code>background-color</code>), la police (<code>font-family</code>), la taille des coins arrondis (<code>border-radius</code>) et la couleur du bouton au survol (<code>.bouton:hover</code>).</li>
+            <li><em>Défi extra :</em> colle ton code dans un fichier <code>bonus-css.htm</code> dans le Bloc-Notes et admire ton design personnalisé dans le navigateur !</li>
+          </ol>
+          <div class="btn-row" style="margin-bottom:0;">
+            <button class="btn primary-html" type="button" id="load-css-bonus-btn">Charger le modèle BONUS CSS dans l'éditeur</button>
+            <button class="btn" type="button" id="copy-css-bonus-btn">Copier le modèle BONUS CSS</button>
+            <span class="copy-feedback" id="copy-css-bonus-msg" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- D'autres façons d'apprendre ! -->
+      <div class="panel">
+        <h3>D'autres façons d'apprendre ! (ie tout peut être facile à comprendre)</h3>
+        <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.93rem;">
+          Chaque personne apprend différemment : cours illustrés, mini-défis sur téléphone ou tutoriels pas à pas. Voici d'excellentes ressources gratuites en complément :
+        </p>
+        <div class="w3-grid">
+          <div class="w3-item">
+            <strong>Sololearn &gt; Commencer avec HTML</strong>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Courtes leçons interactives avec quiz rapides sur ordinateur ou mobile.</span>
+            <div class="w3-links">
+              <a class="w3-link" href="https://www.sololearn.com/en/learn/courses/html-introduction" target="_blank" rel="noopener noreferrer">Sololearn — Introduction à HTML ↗</a>
+            </div>
+          </div>
+
+          <div class="w3-item">
+            <strong>OpenClassrooms (HTML5 &amp; CSS3)</strong>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Cours complet et très clair en français pour créer sa première page Web.</span>
+            <div class="w3-links">
+              <a class="w3-link" href="https://openclassrooms.com/fr/courses/1603881-creez-votre-site-web-avec-html5-et-css3/8061261-creez-votre-premiere-page-web-en-html" target="_blank" rel="noopener noreferrer">openclassrooms.com — Créez votre première page web en HTML ↗</a>
+            </div>
+          </div>
+
+          <div class="w3-item">
+            <strong>wikiHow (Guide pas à pas)</strong>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Tutoriel illustré étape par étape pour créer sa première page HTML.</span>
+            <div class="w3-links">
+              <a class="w3-link" href="https://fr.wikihow.com/cr%C3%A9er-sa-premi%C3%A8re-page-Web-en-langage-HTML" target="_blank" rel="noopener noreferrer">fr.wikihow.com — Créer sa première page Web en HTML ↗</a>
+            </div>
+          </div>
+
+          <div class="w3-item">
+            <strong>Codeur.com (Tuto HTML)</strong>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Explication directe et concrète en français pour démarrer vite.</span>
+            <div class="w3-links">
+              <a class="w3-link" href="https://www.codeur.com/tuto/html/comment-creer-page-html/" target="_blank" rel="noopener noreferrer">codeur.com/tuto/html/comment-creer-page-html/ ↗</a>
+            </div>
+          </div>
+
+          <div class="w3-item">
+            <strong>Mimo</strong>
+            <span style="font-size:0.84rem; color:var(--ink-muted);">Apprends le HTML, CSS et JavaScript en quelques minutes par jour (style jeu).</span>
+            <div class="w3-links">
+              <a class="w3-link" href="https://mimo.org/" target="_blank" rel="noopener noreferrer">https://mimo.org/ ↗</a>
             </div>
           </div>
         </div>
@@ -2797,6 +2873,46 @@
     Astuce : modifie ce texte, enregistre (Ctrl+S), puis rafraîchis le navigateur (F5) !
   </p>
 </body>
+</html>`,
+      cssBonus: `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Bonus CSS</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      background-color: #F0FDFA;
+      padding: 16px;
+      color: #1C1917;
+    }
+    .carte {
+      background: #FFFFFF;
+      border-radius: 14px;
+      padding: 16px;
+      border: 1px solid #99F6E4;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    h1 { color: #0F766E; margin-top: 0; }
+    .bouton {
+      display: inline-block;
+      background: #0F766E;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .bouton:hover { background: #BE123C; }
+  </style>
+</head>
+<body>
+  <div class="carte">
+    <h1>Ma carte stylisée en CSS !</h1>
+    <p>Essaie de changer les couleurs et le <code>border-radius</code> dans la balise <code>&lt;style&gt;</code>.</p>
+    <a class="bouton" href="#">Survole-moi !</a>
+  </div>
+</body>
 </html>`
     };
 
@@ -2812,12 +2928,15 @@
     htmlInput.addEventListener('input', updateHtmlSandbox);
 
     const presetBtns = document.querySelectorAll('[data-html-preset]');
+    function selectHtmlPreset(key) {
+      presetBtns.forEach((b) => b.classList.toggle('active', b.dataset.htmlPreset === key));
+      htmlInput.value = htmlPresets[key];
+      updateHtmlSandbox();
+    }
+
     presetBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        presetBtns.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        htmlInput.value = htmlPresets[btn.dataset.htmlPreset];
-        updateHtmlSandbox();
+        selectHtmlPreset(btn.dataset.htmlPreset);
       });
     });
 
@@ -2845,6 +2964,15 @@
 
     document.getElementById('copy-ex5-btn').addEventListener('click', () => {
       copyTextWithFeedback(htmlPresets.complet, document.getElementById('copy-ex5-msg'));
+    });
+
+    document.getElementById('load-css-bonus-btn').addEventListener('click', () => {
+      selectHtmlPreset('cssBonus');
+      htmlInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    document.getElementById('copy-css-bonus-btn').addEventListener('click', () => {
+      copyTextWithFeedback(htmlPresets.cssBonus, document.getElementById('copy-css-bonus-msg'));
     });
 
     const exChecks = document.querySelectorAll('.ex-check');
