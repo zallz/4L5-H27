@@ -52,11 +52,17 @@
       --js-mid: #FDE047;
       --js-tint: #FEF08A;
 
-      --bilan: #15803D;
-      --bilan-hover: #166534;
-      --bilan-soft: #F0FDF4;
-      --bilan-mid: #BBF7D0;
-      --bilan-tint: #DCFCE7;
+      --android: #2B8A3E;
+      --android-hover: #216E31;
+      --android-soft: #ECFDF3;
+      --android-mid: #6EE7A0;
+      --android-tint: #C7F9DB;
+
+      --bilan: #334155;
+      --bilan-hover: #1E293B;
+      --bilan-soft: #F1F5F9;
+      --bilan-mid: #CBD5E1;
+      --bilan-tint: #E2E8F0;
 
       /* Active module CSS custom properties (overridden per module) */
       --mod: var(--web);
@@ -128,11 +134,17 @@
       --js-mid: #5C4B16;
       --js-tint: #382E12;
 
-      --bilan: #4ADE80;
-      --bilan-hover: #22C55E;
-      --bilan-soft: #13281B;
-      --bilan-mid: #1F5132;
-      --bilan-tint: #183623;
+      --android: #3DDC84;
+      --android-hover: #2ECC71;
+      --android-soft: #10261A;
+      --android-mid: #1F5738;
+      --android-tint: #163825;
+
+      --bilan: #CBD5E1;
+      --bilan-hover: #E2E8F0;
+      --bilan-soft: #1F242B;
+      --bilan-mid: #3B4452;
+      --bilan-tint: #29303A;
 
       --ok: #4ADE80;
       --ok-soft: #13281B;
@@ -423,6 +435,7 @@
     .mod-nav-btn[data-mod="langages"] .mod-dot { background: var(--lang-tint); color: var(--lang); }
     .mod-nav-btn[data-mod="html"] .mod-dot { background: var(--html-tint); color: var(--html); }
     .mod-nav-btn[data-mod="js"] .mod-dot { background: var(--js-tint); color: var(--js); }
+    .mod-nav-btn[data-mod="android"] .mod-dot { background: var(--android-tint); color: var(--android); }
     .mod-nav-btn[data-mod="bilan"] .mod-dot { background: var(--bilan-tint); color: var(--bilan); }
 
     .mod-nav-btn.is-active[data-mod="web"] { background: var(--web-soft); border-color: var(--web-mid); }
@@ -435,6 +448,8 @@
     .mod-nav-btn.is-active[data-mod="html"] .mod-dot { background: var(--html); color: #FFFFFF; }
     .mod-nav-btn.is-active[data-mod="js"] { background: var(--js-soft); border-color: var(--js-mid); }
     .mod-nav-btn.is-active[data-mod="js"] .mod-dot { background: var(--js); color: #FFFFFF; }
+    .mod-nav-btn.is-active[data-mod="android"] { background: var(--android-soft); border-color: var(--android-mid); }
+    .mod-nav-btn.is-active[data-mod="android"] .mod-dot { background: var(--android); color: #FFFFFF; }
     .mod-nav-btn.is-active[data-mod="bilan"] { background: var(--bilan-soft); border-color: var(--bilan-mid); }
     .mod-nav-btn.is-active[data-mod="bilan"] .mod-dot { background: var(--bilan); color: #FFFFFF; }
 
@@ -547,6 +562,7 @@
     .theme-lang { --mod: var(--lang); --mod-hover: var(--lang-hover); --mod-soft: var(--lang-soft); --mod-mid: var(--lang-mid); --mod-tint: var(--lang-tint); }
     .theme-html { --mod: var(--html); --mod-hover: var(--html-hover); --mod-soft: var(--html-soft); --mod-mid: var(--html-mid); --mod-tint: var(--html-tint); }
     .theme-js { --mod: var(--js); --mod-hover: var(--js-hover); --mod-soft: var(--js-soft); --mod-mid: var(--js-mid); --mod-tint: var(--js-tint); }
+    .theme-android { --mod: var(--android); --mod-hover: var(--android-hover); --mod-soft: var(--android-soft); --mod-mid: var(--android-mid); --mod-tint: var(--android-tint); }
     .theme-bilan { --mod: var(--bilan); --mod-hover: var(--bilan-hover); --mod-soft: var(--bilan-soft); --mod-mid: var(--bilan-mid); --mod-tint: var(--bilan-tint); }
 
     /* Module Banner Header with Distinct Color Theme */
@@ -1321,6 +1337,60 @@
     .summary-tile:hover { transform: translateY(-2px); border-color: var(--border-strong); }
     .summary-tile-label { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; display: block; margin-bottom: 0.2rem; }
     .summary-tile strong { font-size: 1.15rem; font-family: var(--font-mono); }
+
+    /* Module 6: Android Lifecycle & Oscilloscope */
+    .lifecycle-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin: 0.85rem 0;
+    }
+
+    .lc-step {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.36rem 0.65rem;
+      border-radius: 8px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--ink-muted);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .lc-step.active {
+      background: var(--android);
+      border-color: var(--android);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    html[data-theme="dark"] .lc-step.active { color: #141311; }
+
+    .lc-arrow { color: var(--ink-subtle); font-weight: 700; font-size: 0.85rem; }
+
+    .scope-wrap {
+      background: #0D1610;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .scope-canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+      border-radius: 6px;
+    }
+
+    .scope-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.75rem;
+      align-items: end;
+    }
   </style>
 </head>
 <body>
@@ -1342,7 +1412,7 @@
 
     <div class="topbar-right">
       <button class="score-chip" id="topbar-score-btn" type="button" title="Voir le bilan global">
-        Quiz : <span id="global-score-num">0</span> / 15
+        Quiz : <span id="global-score-num">0</span> / 18
       </button>
       <button class="theme-switch" id="dark-mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Activer le mode sombre">
         <span id="theme-icon" aria-hidden="true">☀</span>
@@ -1406,13 +1476,22 @@
             <span class="mini-status" id="status-m5">0/3</span>
           </button>
 
+          <button class="mod-nav-btn" type="button" role="tab" aria-selected="false" data-mod="android">
+            <span class="mod-dot">06</span>
+            <span class="mod-nav-info">
+              <span class="mod-nav-title">Android</span>
+              <span class="mod-nav-sub">Android 1, Android 2 &amp; Projets</span>
+            </span>
+            <span class="mini-status" id="status-m6">0/3</span>
+          </button>
+
           <button class="mod-nav-btn" type="button" role="tab" aria-selected="false" data-mod="bilan">
             <span class="mod-dot">★</span>
             <span class="mod-nav-info">
               <span class="mod-nav-title">Bilan final</span>
               <span class="mod-nav-sub">Score global &amp; progression</span>
             </span>
-            <span class="mini-status" id="status-bilan">0/15</span>
+            <span class="mini-status" id="status-bilan">0/18</span>
           </button>
         </nav>
       </div>
@@ -3288,27 +3367,531 @@ char c3 = 0b110000 + x; // résultat : '3' (en binaire)</pre>
 
             <div class="module-footer-nav">
               <button class="btn" type="button" data-jump-subtab="js-3">← Retour à JS 3</button>
+              <button class="btn primary-mod" type="button" data-jump-mod="android">Module 06 : Android →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- MODULE 6 : ANDROID (THÈME VERT D'ANDROID #3DDC84)       -->
+        <!-- ======================================================= -->
+        <section class="module-panel theme-android" id="panel-android" role="tabpanel">
+          <div class="module-banner">
+            <span class="chapter-kicker">Module 06 · Applications Mobiles · Android Studio</span>
+            <h1>Comment fonctionne Android et le développement mobile ?</h1>
+            <p class="chapter-intro">
+              <strong>Android</strong> est le système d'exploitation mobile le plus répandu au monde. Avec <strong>Android Studio</strong> (en Java ou Kotlin), tu construis des applications composées d'<strong>écrans (Activities)</strong>, d'<strong>interfaces (XML, éditeur UI ou Jetpack Compose)</strong> et de permissions matérielles, exécutées sur émulateur ou directement sur ton vrai téléphone.
+            </p>
+          </div>
+
+          <div class="subtab-bar" role="tablist" aria-label="Sous-onglets Module 6">
+            <button class="subtab-btn is-active" type="button" role="tab" data-subtab="android-cours">Notes &amp; Simulateurs</button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="android-1">
+              Android 1 · Bases &amp; Téléphone <span class="mini-status" id="a1-progress-sub">0/7</span>
+            </button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="android-2">
+              Android 2 · Layouts &amp; Projets <span class="mini-status" id="a2-progress-sub">0/8</span>
+            </button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="android-quiz">
+              Quiz du module <span class="mini-status" id="quiz-score-6">0 / 3</span>
+            </button>
+          </div>
+
+          <!-- Sous-onglet 6.1 : Notes & Simulateurs (Java VM, Android, Debug, Lifecycle, Oscilloscope) -->
+          <div class="subtab-pane is-active" id="sub-android-cours">
+            <div class="analogy-box">
+              <span class="analogy-label">Analogie : Java / Kotlin &amp; la Machine Virtuelle (VM / ART)</span>
+              <p style="margin:0;">
+                Comment une seule application Android peut-elle fonctionner sur des milliers de téléphones différents (Samsung, Pixel, Motorola…) ? Grâce à une <strong>Machine Virtuelle (VM)</strong> — comme un traducteur universel présent sur chaque appareil :
+              </p>
+              <div class="analogy-grid">
+                <div class="analogy-item">
+                  <strong>Code source (Java / Kotlin)</strong>
+                  <span>Tu écris ton application une seule fois dans Android Studio.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Bytecode &amp; VM (JVM / ART)</strong>
+                  <span>Ton code est compilé en format intermédiaire (<code>.dex</code>) que l'<strong>Android Runtime (ART)</strong> traduit pour le processeur exact du téléphone.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Vue (XML / UI / Compose)</strong>
+                  <span>Décrit l'écran : <code>TextView</code> (texte), <code>EditText</code> (saisie), <code>Button</code> (clic), <code>ImageView</code> (image), <code>LinearLayout</code>.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>AndroidManifest.xml</strong>
+                  <span>La carte d'identité de l'app : écran de démarrage et <strong>permissions</strong> (Internet, Caméra, GPS).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Architecture Android SVG -->
+            <div class="panel">
+              <h3>Comment ça marche Android &amp; le débogage dans Android Studio</h3>
+              <div class="sim-stage" style="margin-bottom:1rem;">
+                <svg class="sim-svg" viewBox="0 0 720 142" role="img" aria-label="Architecture d'une application Android : Code et UI vers Compilation APK vers Android Runtime sur téléphone">
+                  <line x1="205" y1="71" x2="275" y2="71" stroke="var(--android)" stroke-width="2.5" />
+                  <line x1="455" y1="71" x2="525" y2="71" stroke="var(--android)" stroke-width="2.5" />
+                  <polygon points="275,71 265,65 265,77" fill="var(--android)" />
+                  <polygon points="525,71 515,65 515,77" fill="var(--android)" />
+
+                  <rect x="18" y="20" width="187" height="102" rx="12" fill="var(--surface)" stroke="var(--android)" stroke-width="2.2" />
+                  <text x="111" y="48" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">1. Android Studio</text>
+                  <text x="111" y="68" font-size="11" fill="var(--ink-muted)" text-anchor="middle">Code (Java / Kotlin)</text>
+                  <text x="111" y="84" font-size="11" fill="var(--ink-muted)" text-anchor="middle">UI (XML / Compose)</text>
+                  <text x="111" y="100" font-size="11" fill="var(--android)" font-family="monospace" text-anchor="middle">AndroidManifest.xml</text>
+
+                  <rect x="275" y="26" width="180" height="90" rx="12" fill="var(--android-soft)" stroke="var(--android)" stroke-width="2" />
+                  <text x="365" y="57" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">2. Compilation (APK)</text>
+                  <text x="365" y="76" font-size="11" fill="var(--ink-muted)" text-anchor="middle">Bytecode (.dex)</text>
+                  <text x="365" y="94" font-size="11" fill="var(--ink-muted)" text-anchor="middle">+ Images &amp; ressources</text>
+
+                  <rect x="525" y="20" width="177" height="102" rx="12" fill="var(--surface)" stroke="var(--ink)" stroke-width="2" />
+                  <text x="613" y="48" font-size="13" font-weight="700" fill="var(--ink)" text-anchor="middle">3. Téléphone / AVD</text>
+                  <text x="613" y="68" font-size="11" fill="var(--android)" font-weight="700" text-anchor="middle">VM Android (ART)</text>
+                  <text x="613" y="86" font-size="11" fill="var(--ink-muted)" text-anchor="middle">Exécute l'app + Logcat</text>
+                  <text x="613" y="102" font-size="11" fill="var(--ink-muted)" text-anchor="middle">dans un bac à sable</text>
+                </svg>
+              </div>
+
+              <div class="split-2">
+                <div class="compare-box">
+                  <strong>Logcat (l'équivalent de <code>console.log</code>)</strong>
+                  <p style="margin:0.35rem 0 0; font-size:0.88rem; color:var(--ink-muted);">
+                    Écris <code>Log.d("MON_APP", "Bouton cliqué !");</code> dans ton code et filtre sur <code>MON_APP</code> dans l'onglet <strong>Logcat</strong> en bas d'Android Studio pour suivre ton programme et voir les crashs.
+                  </p>
+                </div>
+                <div class="compare-box">
+                  <strong>Points d'arrêt (Breakpoints) &amp; Mode Debug</strong>
+                  <p style="margin:0.35rem 0 0; font-size:0.88rem; color:var(--ink-muted);">
+                    Clique dans la marge d'une ligne pour poser un point rouge, puis lance l'app avec l'icône <strong>Debug (insecte)</strong> : Android Studio met le code en pause pour inspecter chaque variable !
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Atelier 6A : Simulateur Cycle de vie Activity -->
+            <div class="panel">
+              <h3>Atelier interactif : Cycle de vie d'une Activity Android</h3>
+              <p style="margin:0 0 0.75rem; color:var(--ink-muted); font-size:0.92rem;">
+                Clique sur une action utilisateur pour voir quelles méthodes Android appelle automatiquement (et ce que tu verras dans <strong>Logcat</strong> à l'Exercice 3 d'Android 2) :
+              </p>
+
+              <div class="btn-row">
+                <button class="btn primary-mod" type="button" data-lc="launch">Lancer l'app</button>
+                <button class="btn" type="button" data-lc="home">Bouton Accueil (Home)</button>
+                <button class="btn" type="button" data-lc="return">Revenir dans l'app</button>
+                <button class="btn" type="button" data-lc="rotate">Tourner l'écran</button>
+                <button class="btn" type="button" data-lc="close">Fermer l'app</button>
+              </div>
+
+              <div class="lifecycle-flow" id="lc-flow">
+                <span class="lc-step" data-step="onCreate">onCreate()</span>
+                <span class="lc-arrow">→</span>
+                <span class="lc-step" data-step="onStart">onStart()</span>
+                <span class="lc-arrow">→</span>
+                <span class="lc-step" data-step="onResume">onResume()</span>
+                <span class="lc-arrow">→</span>
+                <span class="lc-step" data-step="onPause">onPause()</span>
+                <span class="lc-arrow">→</span>
+                <span class="lc-step" data-step="onStop">onStop()</span>
+                <span class="lc-arrow">→</span>
+                <span class="lc-step" data-step="onRestart">onRestart()</span>
+                <span class="lc-arrow">→</span>
+                <span class="lc-step" data-step="onDestroy">onDestroy()</span>
+              </div>
+
+              <div class="sim-log" id="lc-log" aria-live="polite" style="min-height:68px;"></div>
+            </div>
+
+            <!-- Atelier 6B : Mini Oscilloscope virtuel (aperçu Ex 4.7) -->
+            <div class="panel">
+              <h3>Atelier interactif : Aperçu de l'Oscilloscope virtuel (Exercice 4.7)</h3>
+              <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.92rem;">
+                Teste le comportement visuel attendu pour le projet <strong>Oscilloscope virtuel</strong> : change la forme d'onde, la fréquence, l'amplitude (tension) et le zoom !
+              </p>
+
+              <div class="scope-wrap">
+                <canvas class="scope-canvas" id="scope-canvas" width="840" height="190" aria-label="Graphique d'oscilloscope virtuel"></canvas>
+              </div>
+
+              <div class="scope-controls">
+                <div class="field">
+                  <label for="scope-wave">Type de signal</label>
+                  <select id="scope-wave">
+                    <option value="sine">Sinusoïdal</option>
+                    <option value="square">Carré (Numérique)</option>
+                    <option value="triangle">Triangulaire</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="scope-freq">Fréquence : <span id="scope-freq-v">2.0 Hz</span></label>
+                  <input id="scope-freq" type="range" min="1" max="10" step="0.5" value="2" style="accent-color:var(--android);">
+                </div>
+                <div class="field">
+                  <label for="scope-amp">Amplitude : <span id="scope-amp-v">3.5 V</span></label>
+                  <input id="scope-amp" type="range" min="0.5" max="5" step="0.5" value="3.5" style="accent-color:var(--android);">
+                </div>
+                <div class="field">
+                  <label for="scope-zoom">Zoom temps : <span id="scope-zoom-v">1.0×</span></label>
+                  <input id="scope-zoom" type="range" min="0.5" max="3" step="0.25" value="1" style="accent-color:var(--android);">
+                </div>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-mod="js">← Module 05 : Le JavaScript</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="android-1">Passer aux Exercices Android 1 →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 6.2 : Android 1 · Bases & Téléphone (3a5_android_1.pptx) -->
+          <div class="subtab-pane" id="sub-android-1">
+            <div class="panel">
+              <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
+                <h3 style="margin:0;">Android 1 — Simulateur, Interfaces (XML/UI/Compose) &amp; Vrai téléphone</h3>
+                <span class="mini-status" id="a1-progress-badge">0 / 7 complétés</span>
+              </div>
+
+              <div class="section-divider-label">Exercices pratiques (Android 1)</div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 1</span>
+                    <strong>Simulateur (Émulateur Android AVD)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex1"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Ouvre <strong>Android Studio</strong>, crée un nouveau projet, configure un téléphone virtuel dans <em>Device Manager</em> (AVD) et lance ton premier « Hello World » dans le simulateur.
+                </p>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 2</span>
+                    <strong>XML vs UI vs Jetpack Compose</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex2"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.5rem; font-size:0.91rem;">
+                  Complète <strong>un</strong> de ces trois tutoriels pour découvrir comment bâtir l'interface d'un écran Android :
+                </p>
+                <div class="w3-grid" style="margin-top:0.35rem;">
+                  <div class="w3-item">
+                    <strong>1. XML (Code déclaratif)</strong>
+                    <span style="font-size:0.83rem; color:var(--ink-muted);">Écrire directement les balises de mise en page dans <code>activity_main.xml</code>.</span>
+                    <div class="w3-links">
+                      <a class="w3-link" href="https://developer.android.com/develop/ui/views/layout/declaring-layout?hl=fr" target="_blank" rel="noopener noreferrer">Guide officiel XML Layouts ↗</a>
+                    </div>
+                  </div>
+                  <div class="w3-item">
+                    <strong>2. UI (Éditeur visuel)</strong>
+                    <span style="font-size:0.83rem; color:var(--ink-muted);">Glisser-déposer des composants dans le <em>Layout Editor</em> d'Android Studio.</span>
+                    <div class="w3-links">
+                      <a class="w3-link" href="https://developer.android.com/studio/write/layout-editor?hl=fr" target="_blank" rel="noopener noreferrer">Guide Layout Editor (UI) ↗</a>
+                    </div>
+                  </div>
+                  <div class="w3-item">
+                    <strong>3. Jetpack Compose</strong>
+                    <span style="font-size:0.83rem; color:var(--ink-muted);">Créer l'interface directement en code Kotlin moderne (recommandé par Google).</span>
+                    <div class="w3-links">
+                      <a class="w3-link" href="https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app?hl=fr#0" target="_blank" rel="noopener noreferrer">Codelab Compose (en français) ↗</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3</span>
+                    <strong><code>TextView</code> et <code>EditText</code></strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex3"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Ajoute un <code>TextView</code> (texte affiché à l'écran) et un <code>EditText</code> (champ de saisie clavier, ex. prénom ou valeur numérique) dans ton interface, puis teste la saisie dans le simulateur.
+                </p>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 4</span>
+                    <strong>Bouton (<code>Button</code>)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex4"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Ajoute un <code>Button</code> et connecte-le dans ton code (<code>setOnClickListener</code>) pour réagir au clic : par exemple lire le texte de l'<code>EditText</code> et l'afficher dans le <code>TextView</code>.
+                </p>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 5</span>
+                    <strong>Image (<code>ImageView</code>)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex5"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Ajoute une image dans le dossier <code>res/drawable</code> (nom en minuscules sans accents ni espaces) et affiche-la à l'écran avec un composant <code>ImageView</code>.
+                </p>
+              </div>
+
+              <div class="exercise-card devoir">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge" style="background:var(--lang); color:#FFFFFF;">EXERCICE 6 · ÉQUIPE DE 2</span>
+                    <strong>Vrai téléphone ! (Déploiement par USB)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex6"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Lance l'application sur un <strong>vrai téléphone Android</strong> (le tien ou celui de ton collègue). <strong>À faire en équipe de 2.</strong>
+                </p>
+                <div class="compare-box" style="background:var(--surface);">
+                  <strong>Pour activer le mode débogage USB sur le téléphone :</strong>
+                  <ol class="step-list" style="margin-bottom:0.2rem;">
+                    <li>Ouvre <strong>Paramètres → À propos du téléphone</strong> (<em>About phone</em>).</li>
+                    <li>Appuie <strong>7 fois</strong> sur <strong>Numéro de build</strong> (<em>Build number</em>) jusqu'à voir « Vous êtes maintenant développeur ».</li>
+                    <li>Va dans <strong>Paramètres → Système → Options pour les développeurs</strong> et active <strong>Débogage USB</strong>.</li>
+                    <li>Branche le câble USB, accepte la fenêtre <em>Autoriser le débogage USB</em> sur le téléphone, puis clique sur <strong>Run ▶</strong> dans Android Studio !</li>
+                  </ol>
+                </div>
+              </div>
+
+              <div class="section-divider-label">Exercice Bonus Android 1</div>
+
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 7</span>
+                    <strong>Essayer les 2 autres techniques d'interface (UI)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a1-check" data-a1="ex7"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Essaie les <strong>2 autres techniques de UI</strong> que tu n'avais pas encore testées à l'exercice 2 (parmi XML, Éditeur visuel UI et Jetpack Compose) afin de comparer leurs avantages.
+                </p>
+              </div>
+            </div>
+
+            <!-- D'autres façons d'apprendre Android ! -->
+            <div class="panel">
+              <h3>D'autres façons d'apprendre Android !</h3>
+              <div class="w3-grid">
+                <div class="w3-item">
+                  <strong>Koor.fr — Tutoriels Java &amp; Android</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Cours complet et structuré en français sur Android avec Java.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://koor.fr/Java/Android.wp" target="_blank" rel="noopener noreferrer">https://koor.fr/Java/Android.wp ↗</a>
+                  </div>
+                </div>
+                <div class="w3-item">
+                  <strong>Google Codelab — Première app Android</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Tutoriel officiel interactif en français (Kotlin &amp; Jetpack Compose).</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://developer.android.com/codelabs/basic-android-kotlin-compose-first-app?hl=fr#0" target="_blank" rel="noopener noreferrer">developer.android.com — Basic Android First App (FR) ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="android-cours">← Notes &amp; Simulateurs</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="android-2">Passer aux Exercices Android 2 →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 6.3 : Android 2 · Layouts, Cycle & Projets (3a5_android_2.docx) -->
+          <div class="subtab-pane" id="sub-android-2">
+            <div class="panel">
+              <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
+                <h3 style="margin:0;">Android 2 — Layouts, Cycle de vie, Permissions &amp; Projets Électronique</h3>
+                <span class="mini-status" id="a2-progress-badge">0 / 8 complétés</span>
+              </div>
+
+              <div class="section-divider-label">Exercices de base (Android 2)</div>
+
+              <div class="w3-grid" style="margin-top:0; margin-bottom:1rem;">
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="a2-check" data-a2="ex1"> Exercice 1 — LinearLayout
+                  </label>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Empiler tes composants verticalement ou horizontalement avec <code>LinearLayout</code> et répartir l'espace avec <code>layout_weight</code>.</span>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="a2-check" data-a2="ex2"> Exercice 2 — Alignement
+                  </label>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Aligner et espacer proprement tes vues avec <code>gravity</code>, <code>layout_gravity</code>, <code>padding</code> et <code>margin</code>.</span>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="a2-check" data-a2="ex3"> Exercice 3 — Cycle de vie
+                  </label>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Ajouter des <code>Log.d()</code> dans <code>onCreate</code>, <code>onStart</code>, <code>onResume</code>, <code>onPause</code>, <code>onStop</code>, <code>onDestroy</code> et observer Logcat.</span>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="a2-check" data-a2="ex4"> Exercice 4 — Permissions
+                  </label>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Déclarer une permission dans <code>AndroidManifest.xml</code> (ex. <code>INTERNET</code>, <code>CAMERA</code> ou localisation) et tester l'autorisation.</span>
+                </div>
+              </div>
+
+              <div class="section-divider-label">Projets d'électronique sur Android (Exercices 4.5 à 4.7)</div>
+
+              <!-- Exercice 4.5 : Calculer R -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 4.5</span>
+                    <strong>Calculer R — Application de calcul de résistance</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a2-check" data-a2="ex45"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.9rem; color:var(--ink-muted);">
+                  <strong>Objectif :</strong> Développer une application Android qui permet aux utilisateurs de calculer la résistance totale de plusieurs résistances connectées en <strong>série</strong> et en <strong>parallèle</strong>.
+                </p>
+                <p style="margin:0 0 0.25rem; font-size:0.88rem; font-weight:700;">Fonctionnalités :</p>
+                <ul style="margin:0; padding-left:1.3rem; font-size:0.9rem;">
+                  <li>Interface utilisateur pour saisir les valeurs et la configuration des résistances (série / parallèle).</li>
+                  <li>Calcul et affichage de la résistance totale avec une précision adéquate.</li>
+                  <li>Gestion des erreurs pour les entrées invalides (ex. champ vide, valeur négative ou zéro en parallèle).</li>
+                </ul>
+              </div>
+
+              <!-- Exercice 4.6 : Convertir des unités -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 4.6</span>
+                    <strong>Convertir des unités — Convertisseur d'unités de tension</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a2-check" data-a2="ex46"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.9rem; color:var(--ink-muted);">
+                  <strong>Objectif :</strong> Créer une application Android pour convertir des valeurs de tension entre différentes unités (<strong>volts</strong>, <strong>millivolts</strong>, <strong>kilovolts</strong>).
+                </p>
+                <p style="margin:0 0 0.25rem; font-size:0.88rem; font-weight:700;">Fonctionnalités :</p>
+                <ul style="margin:0; padding-left:1.3rem; font-size:0.9rem;">
+                  <li>Interface utilisateur pour choisir les unités d'entrée et de sortie (V, mV, kV).</li>
+                  <li>Champ de saisie pour la valeur de tension à convertir.</li>
+                  <li>Affichage de la tension convertie avec la bonne précision.</li>
+                  <li>Validation des entrées pour éviter les erreurs.</li>
+                </ul>
+              </div>
+
+              <!-- Exercice 4.7 : Oscilloscope virtuel -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 4.7</span>
+                    <strong>Oscilloscope virtuel</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a2-check" data-a2="ex47"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.9rem; color:var(--ink-muted);">
+                  <strong>Objectif :</strong> Développer une application Android simple qui simule un oscilloscope pour visualiser des signaux électroniques (teste l'aperçu interactif dans l'onglet <em>Notes &amp; Simulateurs</em> !).
+                </p>
+                <p style="margin:0 0 0.25rem; font-size:0.88rem; font-weight:700;">Fonctionnalités :</p>
+                <ul style="margin:0; padding-left:1.3rem; font-size:0.9rem;">
+                  <li>Interface utilisateur pour afficher un graphique représentant un signal.</li>
+                  <li>Options pour choisir le type de signal (sinusoïdal, carré, etc.) et ses paramètres (fréquence, amplitude).</li>
+                  <li>Contrôles pour zoomer et dézoomer sur le graphique.</li>
+                  <li>Affichage des valeurs de tension et de temps.</li>
+                </ul>
+              </div>
+
+              <div class="section-divider-label">Exercice Bonus Android 2</div>
+
+              <!-- (Bonus) Exercice 5 : Google Maps -->
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 5</span>
+                    <strong>Google Maps SDK sur Android</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="a2-check" data-a2="ex5"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Intègre une carte interactive Google Maps dans une application Android en suivant la documentation officielle :
+                </p>
+                <a class="w3-link" href="https://developers.google.com/maps/documentation/android-sdk/start" target="_blank" rel="noopener noreferrer">
+                  https://developers.google.com/maps/documentation/android-sdk/start ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="android-1">← Android 1 · Bases &amp; Téléphone</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="android-quiz">Passer au Quiz du Module 6 →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 6.4 : Quiz Module 6 -->
+          <div class="subtab-pane" id="sub-android-quiz">
+            <div class="quiz-block">
+              <div class="quiz-header">
+                <h3 class="quiz-title">Quiz 6 — Valide ta compréhension d'Android</h3>
+                <span class="mini-status" id="quiz-score-6-in">0 / 3</span>
+              </div>
+              <div id="quiz-container-6"></div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="android-2">← Retour à Android 2</button>
               <button class="btn primary-mod" type="button" data-jump-mod="bilan">Voir mon Bilan final →</button>
             </div>
           </div>
         </section>
 
         <!-- ======================================================= -->
-        <!-- ONGLET BILAN FINAL (THÈME VERT FORÊT)                   -->
+        <!-- ONGLET BILAN FINAL (THÈME ARDOISE)                      -->
         <!-- ======================================================= -->
         <section class="module-panel theme-bilan" id="panel-bilan" role="tabpanel">
           <div class="module-banner">
             <span class="chapter-kicker">Récapitulatif · 4L5(H27)</span>
             <h1>Bilan de ta révision</h1>
             <p class="chapter-intro">
-              Consulte ton score par module, clique sur une carte pour retourner directement à son quiz, ou recommence tous les quiz pour viser 15 / 15.
+              Consulte ton score par module, clique sur une carte pour retourner directement à son quiz, ou recommence tous les quiz pour viser 18 / 18.
             </p>
           </div>
 
           <div class="summary-card">
-            <div class="big-score"><span id="final-score">0</span> / 15</div>
+            <div class="big-score"><span id="final-score">0</span> / 18</div>
             <p id="final-message" style="color:var(--ink-muted); max-width:54ch; margin:0.5rem auto 0;">
-              Réponds aux 15 questions réparties dans les cinq modules pour débloquer ton bilan personnalisé.
+              Réponds aux 18 questions réparties dans les six modules pour débloquer ton bilan personnalisé.
             </p>
 
             <div class="summary-grid">
@@ -3332,10 +3915,14 @@ char c3 = 0b110000 + x; // résultat : '3' (en binaire)</pre>
                 <span class="summary-tile-label" style="color:var(--js);">Module 05 · Le JavaScript</span>
                 <strong id="sum-m5">0 / 3</strong>
               </div>
+              <div class="summary-tile" data-jump-mod="android" data-open-quiz="android-quiz">
+                <span class="summary-tile-label" style="color:var(--android);">Module 06 · Android</span>
+                <strong id="sum-m6">0 / 3</strong>
+              </div>
             </div>
 
             <p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 1.25rem;">
-              Exercices HTML/CSS cochés : <strong id="sum-ex">0 / 19</strong> · Exercices JS cochés : <strong id="sum-js-ex">0 / 25</strong>
+              HTML/CSS : <strong id="sum-ex">0 / 19</strong> · JS : <strong id="sum-js-ex">0 / 25</strong> · Android : <strong id="sum-android-ex">0 / 15</strong>
             </p>
 
             <button class="btn primary-mod" type="button" id="reset-all-quizzes">Recommencer tous les quiz</button>
@@ -3356,6 +3943,7 @@ char c3 = 0b110000 + x; // résultat : '3' (en binaire)</pre>
       langages: 'var(--lang)',
       html: 'var(--html)',
       js: 'var(--js)',
+      android: 'var(--android)',
       bilan: 'var(--bilan)'
     };
 
@@ -4259,7 +4847,168 @@ console.log("Switch 2 ->", circuit.prochaineCouleur());`
     updateJsExProgress();
 
     /* ============================================================
-       7. SYSTÈME DE QUIZ (3 QUESTIONS × 5 MODULES = 15 TOTAL)
+       7. ATELIERS INTERACTIFS ANDROID & SUIVI ANDROID 1 / 2 (MODULE 6)
+    ============================================================ */
+    // 7A. Simulateur de Cycle de vie Activity (Logcat)
+    const lifecycleActions = {
+      launch: {
+        steps: ['onCreate', 'onStart', 'onResume'],
+        log: `D/MainActivity: onCreate()  → L'écran est créé et le layout XML est chargé.\nD/MainActivity: onStart()   → L'application devient visible.\nD/MainActivity: onResume()  → L'utilisateur peut interagir avec l'écran !`
+      },
+      home: {
+        steps: ['onPause', 'onStop'],
+        log: `D/MainActivity: onPause()   → L'app perd le focus (sauvegarde rapide recommandée).\nD/MainActivity: onStop()    → L'app passe en arrière-plan (plus visible à l'écran).`
+      },
+      return: {
+        steps: ['onRestart', 'onStart', 'onResume'],
+        log: `D/MainActivity: onRestart() → Retour depuis l'arrière-plan.\nD/MainActivity: onStart()   → L'écran redevient visible.\nD/MainActivity: onResume()  → L'app est de nouveau active !`
+      },
+      rotate: {
+        steps: ['onPause', 'onStop', 'onDestroy', 'onCreate', 'onStart', 'onResume'],
+        log: `D/MainActivity: onPause() → onStop() → onDestroy() (portrait détruit)\nD/MainActivity: onCreate() → onStart() → onResume() (paysage recréé !)`
+      },
+      close: {
+        steps: ['onPause', 'onStop', 'onDestroy'],
+        log: `D/MainActivity: onPause()   → Fermeture demandée.\nD/MainActivity: onStop()    → Écran caché.\nD/MainActivity: onDestroy() → Nettoyage final avant la fin de l'Activity.`
+      }
+    };
+
+    const lcBtns = document.querySelectorAll('[data-lc]');
+    const lcSteps = document.querySelectorAll('#lc-flow .lc-step');
+    const lcLog = document.getElementById('lc-log');
+
+    function runLifecycle(actionKey) {
+      const data = lifecycleActions[actionKey];
+      lcBtns.forEach((b) => {
+        b.classList.toggle('primary-mod', b.dataset.lc === actionKey);
+      });
+      lcSteps.forEach((el) => {
+        el.classList.toggle('active', data.steps.includes(el.dataset.step));
+      });
+      lcLog.innerHTML = `<span class="step-tag" style="color:#86EFAC;">LOGCAT</span><br>${escapeHtml(data.log).replace(/\n/g, '<br>')}`;
+    }
+
+    lcBtns.forEach((btn) => btn.addEventListener('click', () => runLifecycle(btn.dataset.lc)));
+    runLifecycle('launch');
+
+    // 7B. Mini Oscilloscope virtuel (Exercice 4.7)
+    const scopeCanvas = document.getElementById('scope-canvas');
+    const scopeCtx = scopeCanvas.getContext('2d');
+    const scopeWave = document.getElementById('scope-wave');
+    const scopeFreq = document.getElementById('scope-freq');
+    const scopeAmp = document.getElementById('scope-amp');
+    const scopeZoom = document.getElementById('scope-zoom');
+
+    function drawScope() {
+      const w = scopeCanvas.width;
+      const h = scopeCanvas.height;
+      const wave = scopeWave.value;
+      const freq = Number(scopeFreq.value);
+      const amp = Number(scopeAmp.value);
+      const zoom = Number(scopeZoom.value);
+
+      document.getElementById('scope-freq-v').textContent = `${freq.toFixed(1)} Hz`;
+      document.getElementById('scope-amp-v').textContent = `${amp.toFixed(1)} V`;
+      document.getElementById('scope-zoom-v').textContent = `${zoom.toFixed(2)}×`;
+
+      // Dark phosphor oscilloscope screen
+      scopeCtx.fillStyle = '#0D1610';
+      scopeCtx.fillRect(0, 0, w, h);
+
+      // Grid lines
+      scopeCtx.strokeStyle = 'rgba(61, 220, 132, 0.16)';
+      scopeCtx.lineWidth = 1;
+      for (let x = 0; x <= w; x += w / 10) {
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(x, 0);
+        scopeCtx.lineTo(x, h);
+        scopeCtx.stroke();
+      }
+      for (let y = 0; y <= h; y += h / 6) {
+        scopeCtx.beginPath();
+        scopeCtx.moveTo(0, y);
+        scopeCtx.lineTo(w, y);
+        scopeCtx.stroke();
+      }
+
+      // Center 0V axis
+      scopeCtx.strokeStyle = 'rgba(61, 220, 132, 0.42)';
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(0, h / 2);
+      scopeCtx.lineTo(w, h / 2);
+      scopeCtx.stroke();
+
+      // Waveform trace
+      scopeCtx.strokeStyle = '#3DDC84';
+      scopeCtx.lineWidth = 2.6;
+      scopeCtx.beginPath();
+      const totalSeconds = 2 / zoom;
+      const maxPx = (h / 2) - 18;
+
+      for (let px = 0; px <= w; px += 2) {
+        const t = (px / w) * totalSeconds;
+        const phase = t * freq;
+        let norm = 0;
+        if (wave === 'sine') {
+          norm = Math.sin(2 * Math.PI * phase);
+        } else if (wave === 'square') {
+          norm = Math.sin(2 * Math.PI * phase) >= 0 ? 1 : -1;
+        } else {
+          const frac = phase - Math.floor(phase);
+          norm = 1 - 4 * Math.abs(Math.round(frac - 0.25) - (frac - 0.25));
+        }
+        const y = (h / 2) - norm * (amp / 5) * maxPx;
+        if (px === 0) scopeCtx.moveTo(px, y);
+        else scopeCtx.lineTo(px, y);
+      }
+      scopeCtx.stroke();
+
+      // Voltage & time readouts on screen
+      scopeCtx.fillStyle = '#A7F3D0';
+      scopeCtx.font = 'bold 12px monospace';
+      scopeCtx.fillText(`Vpeak: ±${amp.toFixed(1)} V   |   f: ${freq.toFixed(1)} Hz   |   Fenêtre: ${(totalSeconds * 1000).toFixed(0)} ms`, 12, 18);
+    }
+
+    [scopeWave, scopeFreq, scopeAmp, scopeZoom].forEach((el) => el.addEventListener('input', drawScope));
+    drawScope();
+
+    // 7C. Suivi des exercices Android 1 & Android 2
+    const a1Checks = document.querySelectorAll('.a1-check');
+    const a2Checks = document.querySelectorAll('.a2-check');
+    const sumAndroidEx = document.getElementById('sum-android-ex');
+
+    function updateAndroidExProgress() {
+      const groups = [
+        { checks: a1Checks, badge: document.getElementById('a1-progress-badge'), sub: document.getElementById('a1-progress-sub') },
+        { checks: a2Checks, badge: document.getElementById('a2-progress-badge'), sub: document.getElementById('a2-progress-sub') }
+      ];
+      let grandCount = 0;
+      let grandTotal = 0;
+
+      groups.forEach((g) => {
+        let c = 0;
+        g.checks.forEach((chk) => {
+          if (chk.checked) c += 1;
+          const item = chk.closest('.w3-item');
+          if (item) item.classList.toggle('checked-done', chk.checked);
+        });
+        grandCount += c;
+        grandTotal += g.checks.length;
+        g.badge.textContent = `${c} / ${g.checks.length} complétés`;
+        g.sub.textContent = `${c}/${g.checks.length}`;
+        const done = c === g.checks.length;
+        g.badge.classList.toggle('done', done);
+        g.sub.classList.toggle('done', done);
+      });
+
+      sumAndroidEx.textContent = `${grandCount} / ${grandTotal}`;
+    }
+
+    [...a1Checks, ...a2Checks].forEach((chk) => chk.addEventListener('change', updateAndroidExProgress));
+    updateAndroidExProgress();
+
+    /* ============================================================
+       8. SYSTÈME DE QUIZ (3 QUESTIONS × 6 MODULES = 18 TOTAL)
     ============================================================ */
     const quizData = {
       1: [
@@ -4286,14 +5035,19 @@ console.log("Switch 2 ->", circuit.prochaineCouleur());`
         { id: 'q13', prompt: '1. Où peux-tu voir les messages de console.log(...) et les erreurs JavaScript dans ton navigateur ?', options: ['Dans Clic droit → Inspecter → onglet Console.', 'Dans le menu Historique des téléchargements.', 'Uniquement en imprimant la page sur papier.'], answer: 0, explain: 'La Console des outils de développement (Inspect → Console) affiche tous les console.log() ainsi que les messages d\'erreur JS avec le numéro de ligne.' },
         { id: 'q14', prompt: '2. Comment lit-on correctement le texte saisi dans <input id="colorText" type="text" value="yellow"/> en JavaScript ?', options: ['colorText.getValue()', 'colorText.value', 'colorText.innerColor()'], answer: 1, explain: 'En JavaScript, on accède au contenu d\'un champ <input> via sa propriété .value (et non une méthode .getValue()).' },
         { id: 'q15', prompt: '3. Pourquoi l\'hexadécimal (base 16) est-il si populaire en informatique et en électronique ?', options: ['Parce que les ordinateurs n\'ont que 16 transistors.', 'Parce qu\'il remplace complètement le HTML.', 'Parce qu\'il est compact (2 chiffres jusqu\'à 256) et se convertit directement en groupes de 4 bits binaires.'], answer: 2, explain: 'Un chiffre hexadécimal (0 à F) représente exactement 4 bits binaires, et deux chiffres (00 à FF) couvrent un octet complet (0 à 255).' }
+      ],
+      6: [
+        { id: 'q16', prompt: '1. Quel est le rôle de la Machine Virtuelle (JVM / Android Runtime ART) pour les apps Java et Kotlin ?', options: ['Exécuter le même bytecode sur des milliers de modèles de téléphones différents sans tout réécrire.', 'Télécharger automatiquement des fonds d\'écran.', 'Remplacer la batterie du téléphone.'], answer: 0, explain: 'La VM (ART sur Android) agit comme un traducteur universel entre ton code compilé et le processeur spécifique de chaque téléphone.' },
+        { id: 'q17', prompt: '2. Quel composant Android permet à l\'utilisateur de saisir du texte, et dans quel fichier déclare-t-on les permissions (ex. Internet, Caméra) ?', options: ['ImageView pour saisir, et style.css pour les permissions.', 'EditText pour saisir, et AndroidManifest.xml pour les permissions.', 'TextView pour saisir, et index.html pour les permissions.'], answer: 1, explain: 'EditText gère la saisie utilisateur (tandis que TextView affiche du texte), et AndroidManifest.xml déclare les permissions de l\'application.' },
+        { id: 'q18', prompt: '3. Dans Android Studio, où vois-tu les messages Log.d(...) du cycle de vie (onCreate, onResume, onPause...) ?', options: ['Dans le Bloc-Notes Windows.', 'Dans les paramètres Bluetooth du téléphone.', 'Dans l\'onglet Logcat d\'Android Studio.'], answer: 2, explain: 'Logcat est la console de débogage d\'Android Studio : il affiche les traces Log.d() en temps réel ainsi que les erreurs d\'exécution.' }
       ]
     };
 
     const userAnswers = {};
-    const TOTAL_QUESTIONS = 15;
+    const TOTAL_QUESTIONS = 18;
 
     function renderQuizzes() {
-      [1, 2, 3, 4, 5].forEach((mod) => {
+      [1, 2, 3, 4, 5, 6].forEach((mod) => {
         const container = document.getElementById(`quiz-container-${mod}`);
         container.innerHTML = quizData[mod].map((q) => {
           const chosen = userAnswers[q.id];
@@ -4338,7 +5092,7 @@ console.log("Switch 2 ->", circuit.prochaineCouleur());`
       let totalCorrect = 0;
       let totalAnswered = 0;
 
-      [1, 2, 3, 4, 5].forEach((mod) => {
+      [1, 2, 3, 4, 5, 6].forEach((mod) => {
         let modCorrect = 0;
         quizData[mod].forEach((q) => {
           if (userAnswers[q.id] !== undefined) {
@@ -4371,22 +5125,22 @@ console.log("Switch 2 ->", circuit.prochaineCouleur());`
       const pct = Math.round((totalAnswered / TOTAL_QUESTIONS) * 100);
       document.getElementById('global-score-num').textContent = totalCorrect;
       document.getElementById('final-score').textContent = totalCorrect;
-      document.getElementById('status-bilan').textContent = `${totalCorrect}/15`;
+      document.getElementById('status-bilan').textContent = `${totalCorrect}/18`;
       document.getElementById('status-bilan').classList.toggle('done', totalCorrect === TOTAL_QUESTIONS);
       document.getElementById('sidebar-pct').textContent = `${pct} %`;
       document.getElementById('global-progress-bar').style.width = `${pct}%`;
 
       const msg = document.getElementById('final-message');
       if (totalAnswered === 0) {
-        msg.textContent = 'Réponds aux 15 questions réparties dans les cinq modules pour débloquer ton bilan personnalisé.';
+        msg.textContent = 'Réponds aux 18 questions réparties dans les six modules pour débloquer ton bilan personnalisé.';
       } else if (totalAnswered < TOTAL_QUESTIONS) {
         msg.textContent = `Tu as répondu à ${totalAnswered} question(s) sur ${TOTAL_QUESTIONS} (${totalCorrect} bonne(s) réponse(s)). Continue, il te reste ${TOTAL_QUESTIONS - totalAnswered} question(s) !`;
       } else if (totalCorrect === TOTAL_QUESTIONS) {
-        msg.textContent = 'Score parfait (15/15) ! Tu maîtrises solidement le Web, les bases de données, les langages, le HTML et le JavaScript.';
-      } else if (totalCorrect >= 12) {
-        msg.textContent = `Excellent travail (${totalCorrect}/15) ! Relis rapidement les explications des questions manquées et tu seras à 100 %.`;
+        msg.textContent = 'Score parfait (18/18) ! Tu maîtrises solidement le Web, les bases de données, les langages, le HTML, le JavaScript et Android.';
+      } else if (totalCorrect >= 14) {
+        msg.textContent = `Excellent travail (${totalCorrect}/18) ! Relis rapidement les explications des questions manquées et tu seras à 100 %.`;
       } else {
-        msg.textContent = `Bon début (${totalCorrect}/15) ! Rejoue avec les ateliers interactifs puis clique sur Recommencer pour améliorer ton score.`;
+        msg.textContent = `Bon début (${totalCorrect}/18) ! Rejoue avec les ateliers interactifs puis clique sur Recommencer pour améliorer ton score.`;
       }
     }
 
