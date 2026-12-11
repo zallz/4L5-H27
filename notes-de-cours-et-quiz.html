@@ -46,6 +46,12 @@
       --html-mid: #FECDD3;
       --html-tint: #FFE4E6;
 
+      --js: #A16207;
+      --js-hover: #854D0E;
+      --js-soft: #FEFCE8;
+      --js-mid: #FDE047;
+      --js-tint: #FEF08A;
+
       --bilan: #15803D;
       --bilan-hover: #166534;
       --bilan-soft: #F0FDF4;
@@ -115,6 +121,12 @@
       --html-soft: #2E161C;
       --html-mid: #632433;
       --html-tint: #3D1A23;
+
+      --js: #FACC15;
+      --js-hover: #EAB308;
+      --js-soft: #262111;
+      --js-mid: #5C4B16;
+      --js-tint: #382E12;
 
       --bilan: #4ADE80;
       --bilan-hover: #22C55E;
@@ -410,6 +422,7 @@
     .mod-nav-btn[data-mod="bd"] .mod-dot { background: var(--db-tint); color: var(--db); }
     .mod-nav-btn[data-mod="langages"] .mod-dot { background: var(--lang-tint); color: var(--lang); }
     .mod-nav-btn[data-mod="html"] .mod-dot { background: var(--html-tint); color: var(--html); }
+    .mod-nav-btn[data-mod="js"] .mod-dot { background: var(--js-tint); color: var(--js); }
     .mod-nav-btn[data-mod="bilan"] .mod-dot { background: var(--bilan-tint); color: var(--bilan); }
 
     .mod-nav-btn.is-active[data-mod="web"] { background: var(--web-soft); border-color: var(--web-mid); }
@@ -420,6 +433,8 @@
     .mod-nav-btn.is-active[data-mod="langages"] .mod-dot { background: var(--lang); color: #FFFFFF; }
     .mod-nav-btn.is-active[data-mod="html"] { background: var(--html-soft); border-color: var(--html-mid); }
     .mod-nav-btn.is-active[data-mod="html"] .mod-dot { background: var(--html); color: #FFFFFF; }
+    .mod-nav-btn.is-active[data-mod="js"] { background: var(--js-soft); border-color: var(--js-mid); }
+    .mod-nav-btn.is-active[data-mod="js"] .mod-dot { background: var(--js); color: #FFFFFF; }
     .mod-nav-btn.is-active[data-mod="bilan"] { background: var(--bilan-soft); border-color: var(--bilan-mid); }
     .mod-nav-btn.is-active[data-mod="bilan"] .mod-dot { background: var(--bilan); color: #FFFFFF; }
 
@@ -531,6 +546,7 @@
     .theme-db { --mod: var(--db); --mod-hover: var(--db-hover); --mod-soft: var(--db-soft); --mod-mid: var(--db-mid); --mod-tint: var(--db-tint); }
     .theme-lang { --mod: var(--lang); --mod-hover: var(--lang-hover); --mod-soft: var(--lang-soft); --mod-mid: var(--lang-mid); --mod-tint: var(--lang-tint); }
     .theme-html { --mod: var(--html); --mod-hover: var(--html-hover); --mod-soft: var(--html-soft); --mod-mid: var(--html-mid); --mod-tint: var(--html-tint); }
+    .theme-js { --mod: var(--js); --mod-hover: var(--js-hover); --mod-soft: var(--js-soft); --mod-mid: var(--js-mid); --mod-tint: var(--js-tint); }
     .theme-bilan { --mod: var(--bilan); --mod-hover: var(--bilan-hover); --mod-soft: var(--bilan-soft); --mod-mid: var(--bilan-mid); --mod-tint: var(--bilan-tint); }
 
     /* Module Banner Header with Distinct Color Theme */
@@ -1024,7 +1040,7 @@
       margin-bottom: 1rem;
     }
     .exercise-card:last-child { margin-bottom: 0; }
-    .exercise-card.bonus { background: var(--html-soft); border-color: var(--html-mid); }
+    .exercise-card.bonus { background: var(--mod-soft); border-color: var(--mod-mid); }
 
     .exercise-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.55rem; }
 
@@ -1033,13 +1049,13 @@
       font-family: var(--font-mono);
       font-size: 0.74rem;
       font-weight: 800;
-      background: var(--html-tint);
-      color: var(--html);
+      background: var(--mod-tint);
+      color: var(--mod);
       padding: 0.18rem 0.55rem;
       border-radius: 6px;
       margin-right: 0.4rem;
     }
-    .exercise-badge.solid { background: var(--html); color: #FFFFFF; }
+    .exercise-badge.solid { background: var(--mod); color: #FFFFFF; }
     html[data-theme="dark"] .exercise-badge.solid { color: #141311; }
 
     .step-list { margin: 0.6rem 0 0.8rem; padding-left: 1.35rem; }
@@ -1071,7 +1087,7 @@
     .w3-check-row { display: flex; align-items: center; gap: 0.55rem; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
     .w3-check-row input { width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; }
     .w3-links { display: flex; flex-direction: column; gap: 0.25rem; margin-top: 0.15rem; }
-    .w3-link { color: var(--html); font-size: 0.84rem; font-weight: 600; text-decoration: none; word-break: break-all; }
+    .w3-link { color: var(--mod); font-size: 0.84rem; font-weight: 600; text-decoration: none; word-break: break-all; }
     .w3-link:hover { text-decoration: underline; }
     .copy-feedback { font-size: 0.82rem; font-weight: 600; color: var(--ok); }
 
@@ -1141,6 +1157,88 @@
       display: block;
       width: 100%;
       max-height: 420px;
+    }
+
+    .ui-figure {
+      margin: 0.75rem 0 0.25rem;
+      padding: 0.75rem;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .ui-figure img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.85rem;
+    }
+
+    .conv-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.85rem;
+    }
+
+    .conv-box span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-subtle);
+    }
+
+    .conv-box strong {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      color: var(--mod);
+    }
+
+    .js-console-out {
+      background: var(--surface-code);
+      color: var(--code-text);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      min-height: 230px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+
+    .js-console-out .log-err { color: #FCA5A5; }
+    .js-console-out .log-dim { color: #A8A29E; }
+
+    .section-divider-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mod);
+      margin: 1.25rem 0 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .section-divider-label::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
     }
 
     /* Quiz Styling (Dedicated Sub-tab) */
@@ -1244,7 +1342,7 @@
 
     <div class="topbar-right">
       <button class="score-chip" id="topbar-score-btn" type="button" title="Voir le bilan global">
-        Quiz : <span id="global-score-num">0</span> / 12
+        Quiz : <span id="global-score-num">0</span> / 15
       </button>
       <button class="theme-switch" id="dark-mode-toggle" type="button" role="switch" aria-checked="false" aria-label="Activer le mode sombre">
         <span id="theme-icon" aria-hidden="true">☀</span>
@@ -1294,9 +1392,18 @@
             <span class="mod-dot">04</span>
             <span class="mod-nav-info">
               <span class="mod-nav-title">Le HTML &amp; CSS</span>
-              <span class="mod-nav-sub">Balises, W3Schools &amp; labo</span>
+              <span class="mod-nav-sub">HTML 1, HTML 2 &amp; Devoir</span>
             </span>
             <span class="mini-status" id="status-m4">0/3</span>
+          </button>
+
+          <button class="mod-nav-btn" type="button" role="tab" aria-selected="false" data-mod="js">
+            <span class="mod-dot">05</span>
+            <span class="mod-nav-info">
+              <span class="mod-nav-title">Le JavaScript</span>
+              <span class="mod-nav-sub">JS 1, JS 2, JS 3 &amp; Schéma LED</span>
+            </span>
+            <span class="mini-status" id="status-m5">0/3</span>
           </button>
 
           <button class="mod-nav-btn" type="button" role="tab" aria-selected="false" data-mod="bilan">
@@ -1305,7 +1412,7 @@
               <span class="mod-nav-title">Bilan final</span>
               <span class="mod-nav-sub">Score global &amp; progression</span>
             </span>
-            <span class="mini-status" id="status-bilan">0/12</span>
+            <span class="mini-status" id="status-bilan">0/15</span>
           </button>
         </nav>
       </div>
@@ -2472,6 +2579,715 @@
 
             <div class="module-footer-nav">
               <button class="btn" type="button" data-jump-subtab="html-exercices2">← Retour aux exercices HTML 2</button>
+              <button class="btn primary-mod" type="button" data-jump-mod="js">Module 05 : Le JavaScript →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ======================================================= -->
+        <!-- MODULE 5 : LE JAVASCRIPT (THÈME OR / OCRE)              -->
+        <!-- ======================================================= -->
+        <section class="module-panel theme-js" id="panel-js" role="tabpanel">
+          <div class="module-banner">
+            <span class="chapter-kicker">Module 05 · Logique, Électronique &amp; Interactivité</span>
+            <h1>C'est quoi JavaScript et comment ça marche ?</h1>
+            <p class="chapter-intro">
+              <strong>JavaScript (JS)</strong> est le langage de programmation intégré à tous les navigateurs Web. Si le HTML est le squelette et le CSS l'apparence, JavaScript est le <strong>cerveau et le système nerveux</strong> : il calcule, prend des décisions (<code>if</code>, <code>switch</code>), répète des tâches (<code>for</code>, <code>while</code>), réagit aux clics et modifie la page en direct !
+            </p>
+          </div>
+
+          <div class="subtab-bar" role="tablist" aria-label="Sous-onglets Module 5">
+            <button class="subtab-btn is-active" type="button" role="tab" data-subtab="js-cours">Notes &amp; Labo JS</button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="js-1">
+              JS 1 · Bases &amp; Devoir <span class="mini-status" id="js1-progress-sub">0/7</span>
+            </button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="js-2">
+              JS 2 · Logique &amp; Devoir <span class="mini-status" id="js2-progress-sub">0/10</span>
+            </button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="js-3">
+              JS 3 · Classes &amp; LED <span class="mini-status" id="js3-progress-sub">0/8</span>
+            </button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="js-quiz">
+              Quiz du module <span class="mini-status" id="quiz-score-5">0 / 3</span>
+            </button>
+          </div>
+
+          <!-- Sous-onglet 5.1 : Notes, Binaire/Hex/ASCII & Labo JS -->
+          <div class="subtab-pane is-active" id="sub-js-cours">
+            <div class="analogy-box">
+              <span class="analogy-label">Analogie : Le tableau de bord électronique d'une maison</span>
+              <p style="margin:0;">
+                Dans ta page Web, JavaScript relie les <strong>boutons</strong>, les <strong>capteurs/entrées</strong> et les <strong>affichages (LED, texte, images)</strong> grâce à 4 briques essentielles :
+              </p>
+              <div class="analogy-grid">
+                <div class="analogy-item">
+                  <strong>Variables &amp; Tableaux</strong>
+                  <span>Des boîtes mémoire (<code>let r1 = 10;</code>) ou des listes (<code>[true, false, false]</code>) pour retenir l'état du circuit.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Décisions (<code>if</code> / <code>switch</code>)</strong>
+                  <span>« Si le circuit est ON, allume la LED ; selon le mode choisi, change la vitesse de clignotement. »</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Boucles &amp; Fonctions</strong>
+                  <span><code>for</code> / <code>while</code> répètent une action sur plusieurs LEDs ; les fonctions et classes organisent le code réutilisable.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Manipulation du DOM</strong>
+                  <span>JS modifie la page HTML vivante : <code>led.style.backgroundColor = "yellow";</code> ou <code>colorText.value</code>.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Concepts JS 2 : Hex, Binaire & Table ASCII -->
+            <div class="panel">
+              <h3>Pourquoi l'Hexadécimal (Hex) et la table ASCII ?</h3>
+              <p style="margin:0 0 0.65rem; color:var(--ink-muted); font-size:0.93rem;">
+                En informatique et en électronique, on utilise beaucoup la base 16 (<strong>hexadécimal</strong>) car elle demande <strong>seulement 1 chiffre jusqu'à 16</strong> (<code>0–F</code>), <strong>seulement 2 chiffres jusqu'à 256</strong> (<code>00–FF</code>), et chaque chiffre hex correspond exactement à <strong>4 bits binaires</strong> !
+              </p>
+
+              <div class="field" style="max-width:340px;">
+                <label for="conv-num">Teste un nombre entre 0 et 255 (ex. 51 = caractère '3' en ASCII) :</label>
+                <div style="display:flex; gap:0.5rem; align-items:center;">
+                  <input id="conv-num" type="range" min="0" max="255" value="51" style="flex:1; accent-color:var(--mod);">
+                  <input id="conv-num-box" type="number" min="0" max="255" value="51" style="width:76px;">
+                </div>
+              </div>
+
+              <div class="conv-grid" aria-live="polite">
+                <div class="conv-box"><span>Décimal (base 10)</span><strong id="out-dec">51</strong></div>
+                <div class="conv-box"><span>Hexadécimal (base 16)</span><strong id="out-hex">0x33</strong></div>
+                <div class="conv-box"><span>Binaire (8 bits)</span><strong id="out-bin">0b00110011</strong></div>
+                <div class="conv-box"><span>Caractère ASCII</span><strong id="out-ascii">'3'</strong></div>
+              </div>
+
+              <div class="compare-box" style="margin-top:1rem;">
+                <strong>Astuce Table ASCII (chiffres '0' à '9' commencent à 48 / <code>0x30</code> / <code>0b110000</code>) :</strong>
+                <pre>int x = 3;
+char c1 = 48 + x;       // résultat : '3' (51 en décimal)
+char c2 = 0x30 + x;     // résultat : '3' (0x33 en hex)
+char c3 = 0b110000 + x; // résultat : '3' (en binaire)</pre>
+                <details style="margin-top:0.75rem;">
+                  <summary style="cursor:pointer; font-weight:700; color:var(--mod); font-size:0.9rem;">Afficher la table ASCII complète (0 à 127)</summary>
+                  <div class="ui-figure" style="margin-top:0.65rem;">
+                    <img src="assets/js2-ascii-table.png" alt="Table ASCII complète de 0 à 127 avec décimal, hexadécimal, octal et caractère">
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- Concepts JS 2 : Analogique vs Numérique & Pourquoi Binaire -->
+            <div class="panel">
+              <h3>Analogique vs Numérique : Pourquoi le binaire ?</h3>
+              <p style="margin:0 0 0.7rem; color:var(--ink-muted); font-size:0.93rem;">
+                Imagine un capteur de température qui envoie <strong>0 V pour −100 °C</strong> et <strong>5 V pour +100 °C</strong>. Pourquoi ne pas simplement envoyer la tension analogique directement sur le fil au lieu de convertir en binaire (<code>0</code> et <code>1</code>) ? Parce que le moindre bruit électrique ou chute de tension fausserait la température ! Avec un <strong>seuil (<em>threshold</em>)</strong>, le signal numérique tolère beaucoup de bruit et reste fiable.
+              </p>
+
+              <div class="utf8-demo">
+                <div style="flex:1; min-width:220px;">
+                  <label for="volt-slider" style="display:block; font-size:0.84rem; font-weight:700; margin-bottom:0.35rem;">
+                    Tension du capteur : <span id="volt-readout">3.2 V</span> → Température analogique : <span id="temp-readout">+28 °C</span>
+                  </label>
+                  <input id="volt-slider" type="range" min="0" max="50" value="32" style="width:100%; accent-color:var(--mod);">
+                  <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:var(--ink-subtle);">
+                    <span>0 V (−100 °C)</span>
+                    <span>Seuil (Threshold) = 2.5 V</span>
+                    <span>5 V (+100 °C)</span>
+                  </div>
+                </div>
+                <div class="utf8-sample fixed" id="logic-readout">1 logique (HIGH)</div>
+              </div>
+            </div>
+
+            <!-- Truc VS Code & Dépannage Console -->
+            <div class="panel">
+              <h3>Outils de pro : Live Server &amp; Console de dépannage</h3>
+              <div class="split-2">
+                <div class="compare-box">
+                  <strong>Truc VS Code : Extension « Live Server »</strong>
+                  <p style="margin:0.35rem 0 0; font-size:0.88rem; color:var(--ink-muted);">
+                    Installe l'extension <strong>Live Server</strong> dans VS Code pour que ta page Web se rafraîchisse automatiquement dès que tu fais <span class="kbd">Ctrl</span> + <span class="kbd">S</span> !
+                  </p>
+                </div>
+                <div class="compare-box">
+                  <strong>Dépannage : <code>console.log(...)</code></strong>
+                  <p style="margin:0.35rem 0 0; font-size:0.88rem; color:var(--ink-muted);">
+                    Ajoute <code>console.log("message");</code> à des endroits clés, puis ouvre <strong>Clic droit → Inspecter → Console</strong>. C'est aussi là qu'apparaissent les erreurs JS !
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bac à sable JavaScript + Console en direct -->
+            <div class="panel">
+              <h3>Labo interactif : Exécute du JavaScript dans la console</h3>
+              <p style="margin:0 0 0.85rem; color:var(--ink-muted); font-size:0.93rem;">
+                Modifie le code à gauche et clique sur <strong>Exécuter le code JS</strong> pour voir le résultat de <code>console.log()</code> immédiatement à droite :
+              </p>
+
+              <div class="btn-row">
+                <button class="btn active" type="button" data-js-preset="req">1. Calcul Req (JS 1)</button>
+                <button class="btn" type="button" data-js-preset="boucle">2. Tableau &amp; Boucle (JS 2)</button>
+                <button class="btn" type="button" data-js-preset="objet">3. Objet &amp; Classe LED (JS 3)</button>
+                <button class="btn primary-mod" type="button" id="run-js-sandbox">Exécuter le code JS ▶</button>
+              </div>
+
+              <div class="sandbox-grid">
+                <textarea class="html-editor" id="js-sandbox-input" aria-label="Éditeur de code JavaScript en direct" spellcheck="false"></textarea>
+                <div class="js-console-out" id="js-sandbox-output" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-mod="html">← Module 04 : Le HTML</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="js-1">Passer aux Exercices JS 1 →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 5.2 : JS 1 · Bases & Devoir (3a5_js_1.pptx) -->
+          <div class="subtab-pane" id="sub-js-1">
+            <div class="panel">
+              <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
+                <h3 style="margin:0;">JS 1 — Variables, Types, Opérateurs &amp; Calcul de Req</h3>
+                <span class="mini-status" id="js1-progress-badge">0 / 7 complétés</span>
+              </div>
+
+              <div class="section-divider-label">Exercices pratiques (W3Schools)</div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 1</span>
+                    <strong>Variables en JavaScript</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex1"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.4rem; font-size:0.91rem;">Essaie tous les exemples sur cette page W3Schools :</p>
+                <a class="w3-link" href="https://www.w3schools.com/js/js_variables.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/js/js_variables.asp ↗
+                </a>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 2</span>
+                    <strong>Types de données (Data Types)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex2"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.4rem; font-size:0.91rem;">Essaie tous les exemples sur cette page W3Schools :</p>
+                <a class="w3-link" href="https://www.w3schools.com/js/js_datatypes.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/js/js_datatypes.asp ↗
+                </a>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3</span>
+                    <strong>Opérateurs arithmétiques et d'affectation</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex3"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.4rem; font-size:0.91rem;">Essaie tous les exemples sur cette page W3Schools :</p>
+                <a class="w3-link" href="https://www.w3schools.com/js/js_operators.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/js/js_operators.asp ↗
+                </a>
+              </div>
+
+              <div class="section-divider-label">Devoir JS 1 (À remettre sur Teams)</div>
+
+              <div class="exercise-card devoir">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge" style="background:var(--lang); color:#FFFFFF;">EXERCICE 4 · DEVOIR</span>
+                    <strong>Calcul de Req (Résistance équivalente hardcodée)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex4"> Remis !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.5rem; font-size:0.92rem;">
+                  Écris un programme JavaScript qui calcule la résistance totale (<em>Résistance équivalente</em>) résultante d'une combinaison de résistances connectées en <strong>série</strong> et en <strong>parallèle</strong> avec des valeurs <strong>hardcodées</strong> (pas entrées par l'utilisateur).
+                </p>
+                <p style="margin:0 0 0.4rem; font-size:0.88rem; color:var(--ink-muted);">
+                  <strong>UI (User Interface) attendu :</strong>
+                </p>
+                <div class="ui-figure">
+                  <img src="assets/js1-ex4-req.png" alt="UI attendu pour Exercice 4 : R1: 10, R2: 20, Req Série: 30, Req Parallèle: 6.666666666666666">
+                </div>
+                <div style="margin-top:0.65rem;">
+                  <span class="devoir-warning">Enregistre dans un fichier *.htm et remets-le sur Teams.</span>
+                </div>
+              </div>
+
+              <div class="section-divider-label">Exercices Bonus JS 1</div>
+
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 5</span>
+                    <strong>Calcul de Req interactif (HTML + JS)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex5"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.5rem; font-size:0.91rem;">
+                  On veut calculer la résistance équivalente de 2 résistances en série ou en parallèle avec des champs d'entrée utilisateur et un bouton <strong>CALCUL</strong> :
+                </p>
+                <div class="ui-figure">
+                  <img src="assets/js1-ex5-req.png" alt="Maquette UI pour Bonus Exercice 5 : Résistances en série et en parallèle avec champs R1, R2 et bouton CALCUL">
+                </div>
+              </div>
+
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 6</span>
+                    <strong>Calculatrice HTML + JS</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex6"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Essaie de créer une <strong>calculatrice</strong> en combinant ce que tu as appris sur le UI en HTML et ce que tu as appris sur les variables et opérateurs en JavaScript.
+                </p>
+              </div>
+
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 7</span>
+                    <strong>Publier en ligne ! (W3Schools Spaces)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js1-check" data-js1="ex7"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.4rem; font-size:0.91rem;">Suis ces instructions pour publier ta calculatrice en ligne :</p>
+                <a class="w3-link" href="https://www.w3schools.com/spaces/index.php" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/spaces/index.php ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- D'autres façons d'apprendre JS ! -->
+            <div class="panel">
+              <h3>D'autres façons d'apprendre JavaScript !</h3>
+              <div class="w3-grid">
+                <div class="w3-item">
+                  <strong>Grafikart (Tutoriels JS)</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Vidéos et articles très clairs en français sur le JavaScript moderne.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://grafikart.fr/tutoriels/javascript" target="_blank" rel="noopener noreferrer">https://grafikart.fr/tutoriels/javascript ↗</a>
+                  </div>
+                </div>
+                <div class="w3-item">
+                  <strong>Sololearn &gt; Introduction au Javascript</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Leçons interactives courtes sur mobile ou navigateur.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.sololearn.com/en/learn/courses/javascript-introduction" target="_blank" rel="noopener noreferrer">Sololearn — Introduction au JavaScript ↗</a>
+                  </div>
+                </div>
+                <div class="w3-item">
+                  <strong>JavaScript.info (en français)</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Référence complète et moderne pour bien comprendre variables et concepts.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://fr.javascript.info/variables" target="_blank" rel="noopener noreferrer">https://fr.javascript.info/variables ↗</a>
+                  </div>
+                </div>
+                <div class="w3-item">
+                  <strong>Mimo</strong>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Pratique rapide quotidienne de JavaScript.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://mimo.org/" target="_blank" rel="noopener noreferrer">https://mimo.org/ ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="js-cours">← Notes &amp; Labo JS</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="js-2">Passer à JS 2 · Logique &amp; Devoir →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 5.3 : JS 2 · Logique & Devoir (3a5_js_2.pptx) -->
+          <div class="subtab-pane" id="sub-js-2">
+            <div class="panel">
+              <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
+                <h3 style="margin:0;">JS 2 — Dépannage, Conditions, Boucles, Tableaux &amp; Domotique</h3>
+                <span class="mini-status" id="js2-progress-badge">0 / 10 complétés</span>
+              </div>
+
+              <div class="note-callout" style="margin-top:0; margin-bottom:1rem;">
+                <strong>Truc VS Code :</strong> Utilise l'extension <strong>« Live Server »</strong> pour rafraîchir automatiquement ta page Web à chaque sauvegarde !
+              </div>
+
+              <div class="section-divider-label">Exercices pratiques (Console, W3Schools &amp; Images)</div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 0</span>
+                    <strong>Dépannage avec la console (<code>console.log</code>)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js2-check" data-js2="ex0"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Pour t'aider à dépanner, ajoute <code>console.log("quelque chose de significatif");</code> à des endroits clés de ton code :
+                </p>
+                <ol class="step-list" style="margin-bottom:0.2rem;">
+                  <li>Lance ton site Web (ex. avec Live Server).</li>
+                  <li>Fais <strong>Clic droit → Inspecter (<em>Inspect</em>) → onglet Console</strong>.</li>
+                  <li>C'est aussi dans cette <strong>Console</strong> que s'affichent tes erreurs JavaScript s'il y a lieu !</li>
+                </ol>
+              </div>
+
+              <div class="w3-grid" style="margin-top:0; margin-bottom:1rem;">
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js2-check" data-js2="ex1"> Ex. 1 — Condition Si (if)
+                  </label>
+                  <span style="font-size:0.83rem; color:var(--ink-muted);">Complète les exemples <code>if / else</code> :</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_if_else.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_if_else.asp ↗</a>
+                  </div>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js2-check" data-js2="ex2"> Ex. 2 — switch
+                  </label>
+                  <span style="font-size:0.83rem; color:var(--ink-muted);">Choisir entre plusieurs modes ou cas :</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_switch.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_switch.asp ↗</a>
+                  </div>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js2-check" data-js2="ex3"> Ex. 3 — Tableau (array)
+                  </label>
+                  <span style="font-size:0.83rem; color:var(--ink-muted);">Stocker plusieurs valeurs dans une liste :</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_arrays.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_arrays.asp ↗</a>
+                  </div>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js2-check" data-js2="ex4"> Ex. 4 — Boucle for
+                  </label>
+                  <span style="font-size:0.83rem; color:var(--ink-muted);">Parcourir un tableau ou répéter N fois :</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_loop_for.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_loop_for.asp ↗</a>
+                  </div>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js2-check" data-js2="ex45"> Ex. 4.5 — Fonctions
+                  </label>
+                  <span style="font-size:0.83rem; color:var(--ink-muted);">Regrouper du code réutilisable :</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_function_definition.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_function_definition.asp ↗</a>
+                  </div>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js2-check" data-js2="ex5"> Ex. 5 — Boucle while
+                  </label>
+                  <span style="font-size:0.83rem; color:var(--ink-muted);">Répéter tant qu'une condition est vraie :</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_loop_while.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_loop_while.asp ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 5.5</span>
+                    <strong>Cacher / Afficher une image</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js2-check" data-js2="ex55"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Roule le fichier <code>ex_5_5_js_2.htm</code> disponible dans <strong>Teams</strong>. Tu devras ajouter des images de ton choix, avec le nom approprié, dans le même dossier pour que ça fonctionne.
+                </p>
+              </div>
+
+              <div class="section-divider-label">Devoir JS 2 (À remettre sur Teams)</div>
+
+              <div class="exercise-card devoir">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge" style="background:var(--lang); color:#FFFFFF;">EXERCICE 6 · DEVOIR</span>
+                    <strong>Domotique — Panneau de contrôle de 3 LEDs</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js2-check" data-js2="ex6"> Remis !
+                  </label>
+                </div>
+
+                <div class="split-2" style="margin-top:0.55rem;">
+                  <div class="compare-box" style="background:var(--surface);">
+                    <strong>1. Interface HTML</strong>
+                    <ul style="margin:0.45rem 0 0; padding-left:1.2rem; font-size:0.88rem; color:var(--ink);">
+                      <li>Un bouton pour allumer/éteindre chaque LED (<strong>3 LEDs</strong> au total).</li>
+                      <li>Un bouton pour activer/désactiver l'ensemble du circuit (<strong>mode global</strong>).</li>
+                      <li>Un bouton pour changer de mode (<em>normal</em>, <em>économie d'énergie</em>, <em>alerte</em>).</li>
+                      <li>Un texte d'affichage indiquant l'état actuel de chaque composant et du circuit global.</li>
+                      <li>Une image pour chaque LED qui change en <strong>rouge ou vert</strong> selon son état.</li>
+                    </ul>
+                  </div>
+                  <div class="compare-box" style="background:var(--surface);">
+                    <strong>2. Logique JavaScript</strong>
+                    <ul style="margin:0.45rem 0 0; padding-left:1.2rem; font-size:0.88rem; color:var(--ink);">
+                      <li>Un <strong>tableau</strong> (<code>array</code>) pour stocker l'état de chaque LED (on/off).</li>
+                      <li><code>if-else</code> pour gérer l'activation/désactivation de chaque LED au clic.</li>
+                      <li><code>switch</code> pour changer de mode (ex. en mode alerte, toutes les LEDs clignotent rapidement).</li>
+                      <li>Une <strong>boucle</strong> pour parcourir l'état des composants et mettre à jour l'affichage.</li>
+                      <li>Interaction globale : désactiver toutes les LEDs si le circuit global est éteint.</li>
+                    </ul>
+                  </div>
+                </div>
+                <p style="margin:0.7rem 0 0.4rem; font-size:0.88rem; color:var(--ink);">
+                  <strong>3. Comportement attendu :</strong> Cliquer sur une LED bascule son état ; changer de mode adapte immédiatement le comportement des LEDs ; l'affichage reflète toujours l'état exact de chaque composant et du circuit global.
+                </p>
+                <span class="devoir-warning">À remettre sur Teams</span>
+              </div>
+
+              <div class="section-divider-label">Exercice Bonus JS 2</div>
+
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 7</span>
+                    <strong>Filtres &amp; Tri de liste</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js2-check" data-js2="ex7"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Crée une liste de texte dans une page HTML, et ajoute un bouton pour réorganiser le texte par <strong>ordre alphabétique</strong> (ou tout autre ordre), comme lorsqu'on trie par prix, date ou quantité sur Amazon, eBay ou DigiKey.
+                </p>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="js-1">← JS 1 · Bases &amp; Devoir</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="js-3">Passer à JS 3 · Classes &amp; LED →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 5.4 : JS 3 · Classes & Schéma LED (3a5_js_3.pptx) -->
+          <div class="subtab-pane" id="sub-js-3">
+            <div class="panel">
+              <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
+                <h3 style="margin:0;">JS 3 — Fonctions, Classes, Objets &amp; Schéma Électrique LED</h3>
+                <span class="mini-status" id="js3-progress-badge">0 / 8 complétés</span>
+              </div>
+
+              <div class="section-divider-label">Théorie &amp; Pratique W3Schools</div>
+
+              <div class="w3-grid" style="margin-top:0; margin-bottom:1rem;">
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js3-check" data-js3="ex1"> Ex. 1 — Fonctions (encore)
+                  </label>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Révision et maîtrise de la définition de fonctions JS.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_function_definition.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_function_definition.asp ↗</a>
+                  </div>
+                </div>
+
+                <div class="w3-item">
+                  <label class="w3-check-row">
+                    <input type="checkbox" class="js3-check" data-js3="ex2"> Ex. 2 — Classes &amp; Static
+                  </label>
+                  <span style="font-size:0.84rem; color:var(--ink-muted);">Créer des modèles d'objets réutilisables avec <code>class</code>.</span>
+                  <div class="w3-links">
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_class_intro.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_class_intro.asp ↗</a>
+                    <a class="w3-link" href="https://www.w3schools.com/js/js_class_static.asp" target="_blank" rel="noopener noreferrer">w3schools.com/js/js_class_static.asp ↗</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-divider-label">Projet progressif : Schéma Électrique Interactif (3a → 3f)</div>
+
+              <!-- Exercice 3a -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3a</span>
+                    <strong>Allumer / Éteindre la LED sur le schéma</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js3-check" data-js3="ex3a"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.5rem; font-size:0.91rem;">
+                  Reproduis le comportement de la vidéo ci-dessous à partir du code de départ. Pour changer la couleur de la LED : <code>led.style.backgroundColor = "yellow";</code>
+                </p>
+                <div class="btn-row" style="margin-bottom:0.65rem;">
+                  <button class="btn primary-mod" type="button" id="copy-js3a-btn">Copier le code HTML de départ (3a)</button>
+                  <span class="copy-feedback" id="copy-js3a-msg" aria-live="polite"></span>
+                </div>
+                <details style="margin-bottom:0.65rem;">
+                  <summary style="cursor:pointer; font-weight:700; color:var(--mod); font-size:0.88rem;">Voir le code HTML de départ complet</summary>
+                  <pre id="js3a-starter-pre" style="margin:0.5rem 0 0; background:var(--surface-code); color:var(--code-text); padding:0.85rem; border-radius:8px; font-family:var(--font-mono); font-size:0.78rem; overflow-x:auto;"></pre>
+                </details>
+                <div class="video-wrap">
+                  <video controls preload="metadata" poster="assets/js3-ex3a.png">
+                    <source src="assets/js3-ex3a.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+
+              <!-- Exercice 3b -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3b</span>
+                    <strong>Choisir la couleur avec un champ texte</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js3-check" data-js3="ex3b"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Modifie le code pour obtenir le comportement de la vidéo. Pour le champ texte, tu peux utiliser :
+                  <code>&lt;input id="colorText" type="text" value="yellow"/&gt;</code>
+                </p>
+                <div class="note-callout" style="margin-top:0; margin-bottom:0.65rem;">
+                  <strong>Attention :</strong> Utilise <code>colorText.value</code> et <strong>non</strong> <code>colorText.getValue()</code> !
+                </div>
+                <div class="video-wrap">
+                  <video controls preload="metadata" poster="assets/js3-ex3b.png">
+                    <source src="assets/js3-ex3b.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+
+              <!-- Exercice 3c -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3c</span>
+                    <strong>Bouton « Switch couleur »</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js3-check" data-js3="ex3c"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Modifie le code pour reproduire le comportement de la vidéo ci-dessous (changement cyclique de couleur + affichage de la couleur actuelle) :
+                </p>
+                <div class="video-wrap">
+                  <video controls preload="metadata" poster="assets/js3-ex3c.png">
+                    <source src="assets/js3-ex3c.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+
+              <!-- Exercice 3d -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3d</span>
+                    <strong>Enregistrer l'état du circuit dans un objet JS</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js3-check" data-js3="ex3d"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Modifie le code pour obtenir le comportement de la vidéo en utilisant un <strong>objet JavaScript</strong> pour enregistrer l'état du circuit (tes variables : ON/OFF, couleur, etc.) :
+                </p>
+                <div class="video-wrap">
+                  <video controls preload="metadata" poster="assets/js3-ex3d.png">
+                    <source src="assets/js3-ex3d.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+
+              <!-- Exercice 3e -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3e</span>
+                    <strong>Méthode de changement de couleur dans l'objet</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js3-check" data-js3="ex3e"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0; font-size:0.91rem;">
+                  Modifie le code de l'exercice <strong>3d</strong> pour garder exactement le même comportement, mais en plaçant le code qui décide de la nouvelle couleur dans une <strong>fonction (méthode) à l'intérieur de ton objet</strong>.
+                </p>
+              </div>
+
+              <!-- (Bonus) Exercice 3f -->
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 3f</span>
+                    <strong>Clignotement asynchrone (Start Blink)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="js3-check" data-js3="ex3f"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.91rem;">
+                  Modifie le code pour obtenir le comportement de la vidéo (bouton <em>Start Blink</em>) en utilisant l'asynchrone (<code>setInterval</code> / <code>async</code>) :
+                  <br>
+                  <a class="w3-link" href="https://www.w3schools.com/js/js_async.asp" target="_blank" rel="noopener noreferrer">
+                    https://www.w3schools.com/js/js_async.asp ↗
+                  </a>
+                </p>
+                <div class="video-wrap">
+                  <video controls preload="metadata" poster="assets/js3-ex3f.png">
+                    <source src="assets/js3-ex3f.mp4" type="video/mp4">
+                  </video>
+                </div>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="js-2">← JS 2 · Logique &amp; Devoir</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="js-quiz">Passer au Quiz du Module 5 →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 5.5 : Quiz Module 5 -->
+          <div class="subtab-pane" id="sub-js-quiz">
+            <div class="quiz-block">
+              <div class="quiz-header">
+                <h3 class="quiz-title">Quiz 5 — Valide ta compréhension du JavaScript</h3>
+                <span class="mini-status" id="quiz-score-5-in">0 / 3</span>
+              </div>
+              <div id="quiz-container-5"></div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="js-3">← Retour à JS 3</button>
               <button class="btn primary-mod" type="button" data-jump-mod="bilan">Voir mon Bilan final →</button>
             </div>
           </div>
@@ -2485,14 +3301,14 @@
             <span class="chapter-kicker">Récapitulatif · 4L5(H27)</span>
             <h1>Bilan de ta révision</h1>
             <p class="chapter-intro">
-              Consulte ton score par module, clique sur une carte pour retourner directement à son quiz, ou recommence tous les quiz pour viser 12 / 12.
+              Consulte ton score par module, clique sur une carte pour retourner directement à son quiz, ou recommence tous les quiz pour viser 15 / 15.
             </p>
           </div>
 
           <div class="summary-card">
-            <div class="big-score"><span id="final-score">0</span> / 12</div>
+            <div class="big-score"><span id="final-score">0</span> / 15</div>
             <p id="final-message" style="color:var(--ink-muted); max-width:54ch; margin:0.5rem auto 0;">
-              Réponds aux 12 questions réparties dans les quatre modules pour débloquer ton bilan personnalisé.
+              Réponds aux 15 questions réparties dans les cinq modules pour débloquer ton bilan personnalisé.
             </p>
 
             <div class="summary-grid">
@@ -2512,10 +3328,14 @@
                 <span class="summary-tile-label" style="color:var(--html);">Module 04 · Le HTML</span>
                 <strong id="sum-m4">0 / 3</strong>
               </div>
+              <div class="summary-tile" data-jump-mod="js" data-open-quiz="js-quiz">
+                <span class="summary-tile-label" style="color:var(--js);">Module 05 · Le JavaScript</span>
+                <strong id="sum-m5">0 / 3</strong>
+              </div>
             </div>
 
             <p style="font-size:0.9rem; color:var(--ink-muted); margin:0 0 1.25rem;">
-              Exercices pratiques HTML/CSS cochés : <strong id="sum-ex">0 / 8</strong>
+              Exercices HTML/CSS cochés : <strong id="sum-ex">0 / 19</strong> · Exercices JS cochés : <strong id="sum-js-ex">0 / 25</strong>
             </p>
 
             <button class="btn primary-mod" type="button" id="reset-all-quizzes">Recommencer tous les quiz</button>
@@ -2535,6 +3355,7 @@
       bd: 'var(--db)',
       langages: 'var(--lang)',
       html: 'var(--html)',
+      js: 'var(--js)',
       bilan: 'var(--bilan)'
     };
 
@@ -3227,7 +4048,218 @@
     updateExProgress();
 
     /* ============================================================
-       6. SYSTÈME DE QUIZ (3 QUESTIONS × 4 MODULES = 12 TOTAL)
+       6. ATELIERS INTERACTIFS JAVASCRIPT & SUIVI JS 1 / 2 / 3 (MODULE 5)
+    ============================================================ */
+    // 6A. Convertisseur Décimal / Hexadécimal / Binaire / ASCII
+    const convRange = document.getElementById('conv-num');
+    const convBox = document.getElementById('conv-num-box');
+    const outDec = document.getElementById('out-dec');
+    const outHex = document.getElementById('out-hex');
+    const outBin = document.getElementById('out-bin');
+    const outAscii = document.getElementById('out-ascii');
+
+    function updateConverter(val) {
+      const n = Math.max(0, Math.min(255, Math.round(Number(val) || 0)));
+      convRange.value = n;
+      convBox.value = n;
+      outDec.textContent = String(n);
+      outHex.textContent = '0x' + n.toString(16).toUpperCase().padStart(2, '0');
+      outBin.textContent = '0b' + n.toString(2).padStart(8, '0');
+      if (n >= 32 && n <= 126) {
+        outAscii.textContent = n === 32 ? "' ' (Espace)" : `'${String.fromCharCode(n)}'`;
+      } else if (n < 32) {
+        outAscii.textContent = 'Contrôle (non imprimable)';
+      } else {
+        outAscii.textContent = 'Étendu (> 127)';
+      }
+    }
+
+    convRange.addEventListener('input', () => updateConverter(convRange.value));
+    convBox.addEventListener('input', () => updateConverter(convBox.value));
+    updateConverter(51);
+
+    // 6B. Simulateur Analogique -> Numérique (Threshold 2.5V)
+    const voltSlider = document.getElementById('volt-slider');
+    const voltReadout = document.getElementById('volt-readout');
+    const tempReadout = document.getElementById('temp-readout');
+    const logicReadout = document.getElementById('logic-readout');
+
+    function updateAnalogSim() {
+      const v = Number(voltSlider.value) / 10;
+      const temp = Math.round(-100 + (v / 5) * 200);
+      const high = v >= 2.5;
+      voltReadout.textContent = `${v.toFixed(1)} V`;
+      tempReadout.textContent = `${temp >= 0 ? '+' : ''}${temp} °C`;
+      logicReadout.textContent = high ? '1 logique (HIGH)' : '0 logique (LOW)';
+      logicReadout.classList.toggle('fixed', high);
+      logicReadout.classList.toggle('broken', !high);
+    }
+
+    voltSlider.addEventListener('input', updateAnalogSim);
+    updateAnalogSim();
+
+    // 6C. Labo JS + Console en direct
+    const jsPresets = {
+      req: `// Exercice JS 1 — Calcul de Req (série et parallèle)
+let r1 = 10;
+let r2 = 20;
+
+let reqSerie = r1 + r2;
+let reqParallele = 1 / (1 / r1 + 1 / r2);
+
+console.log("R1:", r1);
+console.log("R2:", r2);
+console.log("Req Série:", reqSerie);
+console.log("Req Parallèle:", reqParallele);`,
+      boucle: `// Exercice JS 2 — Tableau d'états de LEDs + boucle for
+let leds = ["ON", "OFF", "ON"];
+let mode = "alerte";
+
+for (let i = 0; i < leds.length; i++) {
+  console.log("LED " + (i + 1) + " :", leds[i]);
+}
+
+switch (mode) {
+  case "normal": console.log("Mode normal actif"); break;
+  case "alerte": console.log("ALERTE : clignotement rapide !"); break;
+  default: console.log("Mode économie d'énergie");
+}`,
+      objet: `// Exercice JS 3 — Objet circuit avec méthode de couleur
+const circuit = {
+  allume: true,
+  couleurs: ["yellow", "red", "lime"],
+  index: 0,
+  prochaineCouleur() {
+    this.index = (this.index + 1) % this.couleurs.length;
+    return this.couleurs[this.index];
+  }
+};
+
+console.log("Couleur initiale :", circuit.couleurs[circuit.index]);
+console.log("Switch 1 ->", circuit.prochaineCouleur());
+console.log("Switch 2 ->", circuit.prochaineCouleur());`
+    };
+
+    const jsInput = document.getElementById('js-sandbox-input');
+    const jsOutput = document.getElementById('js-sandbox-output');
+    const jsPresetBtns = document.querySelectorAll('[data-js-preset]');
+
+    function runJsSandbox() {
+      const logs = [];
+      const fakeConsole = {
+        log: (...args) => {
+          logs.push(args.map((a) => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' '));
+        }
+      };
+      try {
+        const fn = new Function('console', jsInput.value);
+        fn(fakeConsole);
+        jsOutput.innerHTML = logs.length
+          ? `<span class="log-dim">// Sortie de console.log()</span>\n` + logs.map((l) => `> ${escapeHtml(l)}`).join('\n')
+          : `<span class="log-dim">// Code exécuté sans sortie console.log()</span>`;
+      } catch (err) {
+        jsOutput.innerHTML = `<span class="log-err">Erreur JS : ${escapeHtml(err.message)}</span>`;
+      }
+    }
+
+    function selectJsPreset(key) {
+      jsPresetBtns.forEach((b) => b.classList.toggle('active', b.dataset.jsPreset === key));
+      jsInput.value = jsPresets[key];
+      runJsSandbox();
+    }
+
+    jsPresetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => selectJsPreset(btn.dataset.jsPreset));
+    });
+    document.getElementById('run-js-sandbox').addEventListener('click', runJsSandbox);
+    selectJsPreset('req');
+
+    // 6D. Code de départ Exercice 3a (Electrical Schematic)
+    const js3aStarterCode = `<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Electrical Schematic Interactive</title>
+</head>
+<body>
+<h1>Electrical Schematic</h1>
+<pre>
++---------------------------------------------------------+
+|                                                         |
+|                                                         |
+<button id="btn1" onclick="toggleButton()">Turn On</button>                                                    |
+|                                                         |
++---------+                                               |
+          |                                               |
+         _|_                                              |
+        |   |                                             |
+        | R |   220 Ohms                                  |
+        |___|                                             |
+          |                                               |
+          |                                               |
+          |                                               |
+          |                                               |
+          |                                               |
+         <div id="led1" style="display: inline-block; border-radius: 50%;">LED</div>                                              |
+          |                                               |
+          |                                               |
+          |                                               |
+        -----                                             |
+         ---   5V                                         |
+          |                                               |
+          +-----------------------------------------------+
+</pre>
+<script>
+  function toggleButton() {
+    // Ajoute ta logique ici !
+  }
+</` + `script>
+</body>
+</html>`;
+
+    document.getElementById('js3a-starter-pre').textContent = js3aStarterCode;
+    document.getElementById('copy-js3a-btn').addEventListener('click', () => {
+      copyTextWithFeedback(js3aStarterCode, document.getElementById('copy-js3a-msg'));
+    });
+
+    // 6E. Suivi des exercices JS 1, JS 2 et JS 3
+    const js1Checks = document.querySelectorAll('.js1-check');
+    const js2Checks = document.querySelectorAll('.js2-check');
+    const js3Checks = document.querySelectorAll('.js3-check');
+    const sumJsEx = document.getElementById('sum-js-ex');
+
+    function updateJsExProgress() {
+      const groups = [
+        { checks: js1Checks, badge: document.getElementById('js1-progress-badge'), sub: document.getElementById('js1-progress-sub') },
+        { checks: js2Checks, badge: document.getElementById('js2-progress-badge'), sub: document.getElementById('js2-progress-sub') },
+        { checks: js3Checks, badge: document.getElementById('js3-progress-badge'), sub: document.getElementById('js3-progress-sub') }
+      ];
+      let grandCount = 0;
+      let grandTotal = 0;
+
+      groups.forEach((g) => {
+        let c = 0;
+        g.checks.forEach((chk) => {
+          if (chk.checked) c += 1;
+          const item = chk.closest('.w3-item');
+          if (item) item.classList.toggle('checked-done', chk.checked);
+        });
+        grandCount += c;
+        grandTotal += g.checks.length;
+        g.badge.textContent = `${c} / ${g.checks.length} complétés`;
+        g.sub.textContent = `${c}/${g.checks.length}`;
+        const done = c === g.checks.length;
+        g.badge.classList.toggle('done', done);
+        g.sub.classList.toggle('done', done);
+      });
+
+      sumJsEx.textContent = `${grandCount} / ${grandTotal}`;
+    }
+
+    [...js1Checks, ...js2Checks, ...js3Checks].forEach((chk) => chk.addEventListener('change', updateJsExProgress));
+    updateJsExProgress();
+
+    /* ============================================================
+       7. SYSTÈME DE QUIZ (3 QUESTIONS × 5 MODULES = 15 TOTAL)
     ============================================================ */
     const quizData = {
       1: [
@@ -3249,14 +4281,19 @@
         { id: 'q10', prompt: '1. Quelle est la différence entre « Afficher le code source » (Page Source) et « Inspecter » (Inspect) ?', options: ['Page Source montre le HTML brut envoyé par le serveur ; Inspect montre la page vivante (DOM + CSS) que l\'on peut explorer et modifier localement.', 'Inspect modifie définitivement le site Web pour tous les internautes du monde.', 'Page Source affiche uniquement les images, et Inspect affiche uniquement le texte.'], answer: 0, explain: 'Page Source affiche le document HTML original tel que reçu, tandis qu\'Inspecter ouvre les DevTools sur le DOM vivant (toute modification reste locale à ton navigateur).' },
         { id: 'q11', prompt: '2. Dans l\'élément <img src="chat.jpg" alt="Un chat qui dort">, que sont « src » et « alt » ?', options: ['Deux balises fermantes.', 'Des attributs qui précisent la source de l\'image et son texte alternatif.', 'Des commentaires ignorés par le navigateur.'], answer: 1, explain: 'Les attributs fournissent des informations supplémentaires dans la balise ouvrante : src indique le fichier image et alt décrit l\'image.' },
         { id: 'q12', prompt: '3. Dans Bloc-Notes (Windows), quelle extension faut-il donner au fichier pour qu\'un double-clic l\'ouvre comme page Web dans un navigateur ?', options: ['.docx ou .pdf', '.txt', '.htm ou .html (par exemple exercice5.htm)'], answer: 2, explain: 'Enregistrer avec l\'extension .htm ou .html indique au système d\'exploitation d\'ouvrir le fichier directement dans un navigateur Web.' }
+      ],
+      5: [
+        { id: 'q13', prompt: '1. Où peux-tu voir les messages de console.log(...) et les erreurs JavaScript dans ton navigateur ?', options: ['Dans Clic droit → Inspecter → onglet Console.', 'Dans le menu Historique des téléchargements.', 'Uniquement en imprimant la page sur papier.'], answer: 0, explain: 'La Console des outils de développement (Inspect → Console) affiche tous les console.log() ainsi que les messages d\'erreur JS avec le numéro de ligne.' },
+        { id: 'q14', prompt: '2. Comment lit-on correctement le texte saisi dans <input id="colorText" type="text" value="yellow"/> en JavaScript ?', options: ['colorText.getValue()', 'colorText.value', 'colorText.innerColor()'], answer: 1, explain: 'En JavaScript, on accède au contenu d\'un champ <input> via sa propriété .value (et non une méthode .getValue()).' },
+        { id: 'q15', prompt: '3. Pourquoi l\'hexadécimal (base 16) est-il si populaire en informatique et en électronique ?', options: ['Parce que les ordinateurs n\'ont que 16 transistors.', 'Parce qu\'il remplace complètement le HTML.', 'Parce qu\'il est compact (2 chiffres jusqu\'à 256) et se convertit directement en groupes de 4 bits binaires.'], answer: 2, explain: 'Un chiffre hexadécimal (0 à F) représente exactement 4 bits binaires, et deux chiffres (00 à FF) couvrent un octet complet (0 à 255).' }
       ]
     };
 
     const userAnswers = {};
-    const TOTAL_QUESTIONS = 12;
+    const TOTAL_QUESTIONS = 15;
 
     function renderQuizzes() {
-      [1, 2, 3, 4].forEach((mod) => {
+      [1, 2, 3, 4, 5].forEach((mod) => {
         const container = document.getElementById(`quiz-container-${mod}`);
         container.innerHTML = quizData[mod].map((q) => {
           const chosen = userAnswers[q.id];
@@ -3301,7 +4338,7 @@
       let totalCorrect = 0;
       let totalAnswered = 0;
 
-      [1, 2, 3, 4].forEach((mod) => {
+      [1, 2, 3, 4, 5].forEach((mod) => {
         let modCorrect = 0;
         quizData[mod].forEach((q) => {
           if (userAnswers[q.id] !== undefined) {
@@ -3334,22 +4371,22 @@
       const pct = Math.round((totalAnswered / TOTAL_QUESTIONS) * 100);
       document.getElementById('global-score-num').textContent = totalCorrect;
       document.getElementById('final-score').textContent = totalCorrect;
-      document.getElementById('status-bilan').textContent = `${totalCorrect}/12`;
+      document.getElementById('status-bilan').textContent = `${totalCorrect}/15`;
       document.getElementById('status-bilan').classList.toggle('done', totalCorrect === TOTAL_QUESTIONS);
       document.getElementById('sidebar-pct').textContent = `${pct} %`;
       document.getElementById('global-progress-bar').style.width = `${pct}%`;
 
       const msg = document.getElementById('final-message');
       if (totalAnswered === 0) {
-        msg.textContent = 'Réponds aux 12 questions réparties dans les quatre modules pour débloquer ton bilan personnalisé.';
+        msg.textContent = 'Réponds aux 15 questions réparties dans les cinq modules pour débloquer ton bilan personnalisé.';
       } else if (totalAnswered < TOTAL_QUESTIONS) {
         msg.textContent = `Tu as répondu à ${totalAnswered} question(s) sur ${TOTAL_QUESTIONS} (${totalCorrect} bonne(s) réponse(s)). Continue, il te reste ${TOTAL_QUESTIONS - totalAnswered} question(s) !`;
       } else if (totalCorrect === TOTAL_QUESTIONS) {
-        msg.textContent = 'Score parfait (12/12) ! Tu maîtrises solidement le Web, les bases de données, les langages de programmation et le HTML.';
-      } else if (totalCorrect >= 9) {
-        msg.textContent = `Excellent travail (${totalCorrect}/12) ! Relis rapidement les explications des questions manquées et tu seras à 100 %.`;
+        msg.textContent = 'Score parfait (15/15) ! Tu maîtrises solidement le Web, les bases de données, les langages, le HTML et le JavaScript.';
+      } else if (totalCorrect >= 12) {
+        msg.textContent = `Excellent travail (${totalCorrect}/15) ! Relis rapidement les explications des questions manquées et tu seras à 100 %.`;
       } else {
-        msg.textContent = `Bon début (${totalCorrect}/12) ! Rejoue avec les ateliers interactifs puis clique sur Recommencer pour améliorer ton score.`;
+        msg.textContent = `Bon début (${totalCorrect}/15) ! Rejoue avec les ateliers interactifs puis clique sur Recommencer pour améliorer ton score.`;
       }
     }
 
