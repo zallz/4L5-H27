@@ -1075,6 +1075,74 @@
     .w3-link:hover { text-decoration: underline; }
     .copy-feedback { font-size: 0.82rem; font-weight: 600; color: var(--ok); }
 
+    .utf8-demo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .utf8-sample {
+      font-family: var(--font-mono);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 0.35rem 0.65rem;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+    }
+
+    .utf8-sample.broken { color: var(--err); }
+    .utf8-sample.fixed { color: var(--ok); }
+
+    .input-playground {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      margin: 0.65rem 0;
+    }
+
+    .exercise-card.devoir {
+      background: var(--lang-soft);
+      border: 1px solid var(--lang-mid);
+    }
+
+    .devoir-warning {
+      display: inline-block;
+      margin-top: 0.35rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+      background: var(--err-soft);
+      color: var(--err-ink);
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .video-wrap {
+      margin-top: 0.85rem;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #000000;
+    }
+
+    .video-wrap video {
+      display: block;
+      width: 100%;
+      max-height: 420px;
+    }
+
     /* Quiz Styling (Dedicated Sub-tab) */
     .quiz-block {
       background: var(--surface);
@@ -1737,7 +1805,10 @@
           <div class="subtab-bar" role="tablist" aria-label="Sous-onglets Module 4">
             <button class="subtab-btn is-active" type="button" role="tab" data-subtab="html-cours">Notes &amp; Bac à sable</button>
             <button class="subtab-btn" type="button" role="tab" data-subtab="html-exercices">
-              Exercices &amp; Ressources <span class="mini-status" id="ex-progress-sub">0/8</span>
+              Exercices HTML 1 <span class="mini-status" id="ex-progress-sub">0/8</span>
+            </button>
+            <button class="subtab-btn" type="button" role="tab" data-subtab="html-exercices2">
+              Exercices HTML 2 &amp; Devoir <span class="mini-status" id="ex2-progress-sub">0/11</span>
             </button>
             <button class="subtab-btn" type="button" role="tab" data-subtab="html-quiz">
               Quiz du module <span class="mini-status" id="quiz-score-4">0 / 3</span>
@@ -1804,10 +1875,42 @@
               </div>
             </div>
 
+            <!-- HTML 2 : Les accents (UTF-8) & Nouvelles balises clés -->
+            <div class="panel">
+              <h3>Les accents ne marchent pas !! + Nouvelles balises essentielles (HTML 2)</h3>
+              <p style="margin:0 0 0.55rem; color:var(--ink-muted); font-size:0.93rem;">
+                Si tes lettres accentuées (<code>é</code>, <code>à</code>, <code>ç</code>) s'affichent bizarrement dans le navigateur, ajoute <strong>toujours</strong> cette ligne dans la section <code>&lt;head&gt;</code> : <code>&lt;meta charset="UTF-8"&gt;</code>
+              </p>
+
+              <div class="utf8-demo">
+                <div class="utf8-sample broken" id="utf8-sample-txt">Ã‰lectronique &amp; RÃ©sistor — Ã§a ne marche pas !</div>
+                <button class="btn primary-mod" type="button" id="utf8-toggle-btn">Ajouter &lt;meta charset="UTF-8"&gt;</button>
+              </div>
+
+              <div class="analogy-grid" style="margin-top:1rem;">
+                <div class="analogy-item">
+                  <strong>Commentaires <code>&lt;!-- ... --&gt;</code></strong>
+                  <span>Notes invisibles à l'écran pour expliquer ton code ou désactiver temporairement une section.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Conteneur <code>&lt;div&gt;</code></strong>
+                  <span>Une boîte générique pour regrouper plusieurs éléments ensemble et structurer la page.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Listes &amp; Tableaux</strong>
+                  <span><code>&lt;ul&gt;</code> + <code>&lt;li&gt;</code> pour les listes à puces ; <code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code> pour les fiches techniques.</span>
+                </div>
+                <div class="analogy-item">
+                  <strong>Entrées &amp; Boutons</strong>
+                  <span><code>&lt;button&gt;</code> et <code>&lt;input&gt;</code> (case à cocher, texte, couleur, curseur) pour interagir avec l'utilisateur.</span>
+                </div>
+              </div>
+            </div>
+
             <div class="panel">
               <h3>Atelier interactif : Teste du HTML &amp; CSS en direct</h3>
               <p style="margin:0 0 0.9rem; color:var(--ink-muted); font-size:0.93rem;">
-                Modifie le code à gauche ou charge un modèle ci-dessous pour voir le résultat immédiatement à droite. Clique sur <strong>Copier le code HTML</strong> pour tes exercices dans le Bloc-Notes !
+                Modifie le code à gauche ou charge un modèle ci-dessous pour voir le résultat immédiatement à droite. Clique sur <strong>Copier le code HTML</strong> pour tes exercices dans Bloc-Notes ou VS Code !
               </p>
 
               <div class="btn-row">
@@ -1816,6 +1919,7 @@
                 <button class="btn" type="button" data-html-preset="images">3. Images &amp; attributs</button>
                 <button class="btn" type="button" data-html-preset="complet">4. Modèle exercice5.htm</button>
                 <button class="btn" type="button" data-html-preset="cssBonus">5. Bonus CSS (&lt;style&gt;)</button>
+                <button class="btn" type="button" data-html-preset="html2">6. HTML 2 (div, table, input)</button>
                 <button class="btn primary-mod" type="button" id="copy-html-btn">Copier le code HTML</button>
                 <span class="copy-feedback" id="copy-html-msg" aria-live="polite"></span>
               </div>
@@ -1834,7 +1938,7 @@
 
             <div class="module-footer-nav">
               <button class="btn" type="button" data-jump-mod="langages">← Module 03 : Langages</button>
-              <button class="btn primary-mod" type="button" data-jump-subtab="html-exercices">Aller aux Exercices pratiques →</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="html-exercices">Aller aux Exercices HTML 1 →</button>
             </div>
           </div>
 
@@ -2068,11 +2172,295 @@
 
             <div class="module-footer-nav">
               <button class="btn" type="button" data-jump-subtab="html-cours">← Retour au bac à sable</button>
+              <button class="btn primary-mod" type="button" data-jump-subtab="html-exercices2">Passer aux Exercices HTML 2 &amp; Devoir →</button>
+            </div>
+          </div>
+
+          <!-- Sous-onglet 4.3 : Exercices HTML 2 & Devoir (3a5_html_2.pptx) -->
+          <div class="subtab-pane" id="sub-html-exercices2">
+            <div class="panel">
+              <div class="quiz-header" style="margin-bottom:1rem; padding-bottom:0.75rem;">
+                <h3 style="margin:0;">HTML 2 — Exercices pratiques, Électronique &amp; Devoir</h3>
+                <span class="mini-status" id="ex2-progress-badge">0 / 11 complétés</span>
+              </div>
+
+              <!-- Rappel UTF-8 -->
+              <div class="note-callout" style="margin-top:0; margin-bottom:1rem;">
+                <strong>Les accents ne marchent pas !!</strong> Ajoute toujours <code>&lt;meta charset="UTF-8" /&gt;</code> à l'intérieur de la balise <code>&lt;head&gt;</code> de chacun de tes fichiers HTML.
+              </div>
+
+              <!-- Exercice 0 : Commentaires -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 0</span>
+                    <strong>Commentaires HTML</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex0"> Fait !
+                  </label>
+                </div>
+                <ol class="step-list">
+                  <li>Entoure ton <code>&lt;body&gt;...&lt;/body&gt;</code> pour le transformer en commentaire et observe que la page devient vide :
+                    <pre style="margin:0.4rem 0 0; background:var(--surface-code); color:var(--code-text); padding:0.65rem 0.85rem; border-radius:7px; font-family:var(--font-mono); font-size:0.82rem; overflow-x:auto;">&lt;!-- &lt;body&gt;...&lt;/body&gt; --&gt;</pre>
+                  </li>
+                  <li>Enlève le commentaire autour du <code>body</code>, puis essaie d'ajouter un commentaire descriptif juste au-dessus :
+                    <pre style="margin:0.4rem 0 0; background:var(--surface-code); color:var(--code-text); padding:0.65rem 0.85rem; border-radius:7px; font-family:var(--font-mono); font-size:0.82rem; overflow-x:auto;">&lt;!-- Ceci est mon body --&gt;
+&lt;body&gt;...&lt;/body&gt;</pre>
+                  </li>
+                </ol>
+              </div>
+
+              <!-- Exercice 1 : Liens -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 1</span>
+                    <strong>Liens hypertextes (<code>&lt;a&gt;</code>)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex1"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.92rem; color:var(--ink);">
+                  Suis les exemples sur W3Schools <strong>jusqu'au bouton</strong> (<em>ne fais pas la section sur le bouton</em>) :
+                </p>
+                <a class="w3-link" href="https://www.w3schools.com/html/html_links.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/html/html_links.asp ↗
+                </a>
+              </div>
+
+              <!-- Exercice 2 : VS Code -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 2</span>
+                    <strong>VS Code (Éditeur professionnel)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex2"> Fait !
+                  </label>
+                </div>
+                <ol class="step-list" style="margin-bottom:0.2rem;">
+                  <li>Lance le logiciel <strong>VS Code</strong> (<em>Visual Studio Code</em>) sur Windows.</li>
+                  <li>Crée un fichier <code>.htm</code> ou <code>.html</code>, copie le code d'un des exercices précédents et <strong>roule-le</strong> (ouvre-le dans ton navigateur).</li>
+                </ol>
+              </div>
+
+              <!-- Exercice 3 : div -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 3</span>
+                    <strong>Balise conteneur <code>&lt;div&gt;</code></strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex3"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.92rem; color:var(--ink);">
+                  Suis les exemples sur W3Schools <strong>jusqu'au CSS</strong> (<em>ne fais pas la partie CSS</em>) :
+                </p>
+                <a class="w3-link" href="https://www.w3schools.com/html/html_div.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/html/html_div.asp ↗
+                </a>
+              </div>
+
+              <!-- Exercice 4 : Entrées -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 4</span>
+                    <strong>Entrées &amp; Boutons (<code>&lt;button&gt;</code> et <code>&lt;input&gt;</code>)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex4"> Fait !
+                  </label>
+                </div>
+                <ol class="step-list">
+                  <li>Roule ce code dans un fichier HTML ou dans le bac à sable : <code>&lt;button&gt;Je suis un bouton!&lt;/button&gt;</code></li>
+                  <li>Parcours les autres options de la balise <code>&lt;input&gt;</code> (checkbox, radio, date, color, range…) sur MDN :
+                    <br>
+                    <a class="w3-link" href="https://developer.mozilla.org/fr/docs/Web/HTML/Element/input/checkbox" target="_blank" rel="noopener noreferrer">
+                      https://developer.mozilla.org/fr/docs/Web/HTML/Element/input/checkbox ↗
+                    </a>
+                  </li>
+                </ol>
+                <div class="input-playground" aria-label="Mini démonstration interactive d'entrées HTML">
+                  <button class="btn primary-mod" type="button" id="ex4-demo-btn">Je suis un bouton!</button>
+                  <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.86rem;">
+                    <input type="checkbox" checked> Case à cocher (<code>checkbox</code>)
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.86rem;">
+                    Couleur : <input type="color" value="#BE123C" style="width:32px; height:26px; border:none; background:none; cursor:pointer;">
+                  </label>
+                  <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.86rem;">
+                    Curseur : <input type="range" min="0" max="100" value="65" style="accent-color:var(--html);">
+                  </label>
+                  <span id="ex4-btn-status" style="font-size:0.82rem; font-weight:600; color:var(--html);"></span>
+                </div>
+              </div>
+
+              <!-- Exercice 5 : Page d'introduction — Circuit RC -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 5</span>
+                    <strong>Page d'introduction à un Circuit Électronique (Circuit RC)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex5"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; color:var(--ink-muted); font-size:0.88rem;">
+                  <strong>Objectif :</strong> Utiliser les images (<code>&lt;img&gt;</code>) et les liens (<code>&lt;a&gt;</code>) pour enrichir le contenu.
+                </p>
+                <ol class="step-list" style="margin-bottom:0.2rem;">
+                  <li>Crée un nouveau fichier HTML (ex. <code>circuit-rc.html</code>).</li>
+                  <li>Ajoute la structure de base avec les balises <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> (avec <code>&lt;meta charset="UTF-8"&gt;</code>) et <code>&lt;body&gt;</code>.</li>
+                  <li>Dans la section <code>&lt;head&gt;</code>, ajoute un <code>&lt;title&gt;</code> comme <strong>« Introduction au Circuit RC »</strong>.</li>
+                  <li>Dans le corps (<code>&lt;body&gt;</code>), ajoute :
+                    <ul style="margin:0.35rem 0; padding-left:1.25rem;">
+                      <li>Un titre principal (<code>&lt;h1&gt;</code>) : <strong>« Circuit RC »</strong>.</li>
+                      <li>Un paragraphe (<code>&lt;p&gt;</code>) expliquant ce qu'est un circuit RC.</li>
+                      <li>Une image (<code>&lt;img&gt;</code>) illustrant un circuit RC (URL d'une image trouvée en ligne ou image locale).</li>
+                      <li>Un lien (<code>&lt;a&gt;</code>) vers un site externe pour plus d'informations (par exemple Wikipédia).</li>
+                    </ul>
+                  </li>
+                  <li>Sauvegarde et ouvre le fichier dans un navigateur pour voir le résultat.</li>
+                </ol>
+              </div>
+
+              <!-- Exercice 6 : Page de présentation — Le Résistor -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 6</span>
+                    <strong>Page de présentation d'un Composant Électronique (Le Résistor)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex6"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; color:var(--ink-muted); font-size:0.88rem;">
+                  <strong>Objectif :</strong> Utiliser les balises de base et une liste à puces (<code>&lt;ul&gt;</code> / <code>&lt;li&gt;</code>) pour créer une page de présentation simple.
+                </p>
+                <ol class="step-list" style="margin-bottom:0.2rem;">
+                  <li>Crée un nouveau fichier HTML (ex. <code>resistor.html</code>).</li>
+                  <li>Ajoute la structure de base avec les balises <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>.</li>
+                  <li>Dans la section <code>&lt;head&gt;</code>, ajoute un titre (<code>&lt;title&gt;</code>) comme <strong>« Présentation du Résistor »</strong>.</li>
+                  <li>Dans le corps (<code>&lt;body&gt;</code>), ajoute :
+                    <ul style="margin:0.35rem 0; padding-left:1.25rem;">
+                      <li>Un titre principal (<code>&lt;h1&gt;</code>) : <strong>« Le Résistor »</strong>.</li>
+                      <li>Un paragraphe (<code>&lt;p&gt;</code>) décrivant ce qu'est un résistor.</li>
+                      <li>Une liste à puces (<code>&lt;ul&gt;</code>) avec <strong>au moins trois utilisations courantes</strong> des résistors.</li>
+                    </ul>
+                  </li>
+                  <li>Sauvegarde et ouvre le fichier dans un navigateur pour voir le résultat.</li>
+                </ol>
+              </div>
+
+              <!-- Exercice 7 : Page de spécifications — Le Condensateur -->
+              <div class="exercise-card">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge">EXERCICE 7</span>
+                    <strong>Page de spécifications d'un Composant (Le Condensateur)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex7"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; color:var(--ink-muted); font-size:0.88rem;">
+                  <strong>Objectif :</strong> Utiliser des tableaux (<code>&lt;table&gt;</code>, <code>&lt;tr&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;td&gt;</code>) pour afficher des données structurées.
+                </p>
+                <ol class="step-list" style="margin-bottom:0.2rem;">
+                  <li>Crée un nouveau fichier HTML (ex. <code>condensateur.html</code>).</li>
+                  <li>Ajoute la structure de base avec les balises <code>&lt;html&gt;</code>, <code>&lt;head&gt;</code> et <code>&lt;body&gt;</code>.</li>
+                  <li>Dans la section <code>&lt;head&gt;</code>, ajoute un titre comme <strong>« Spécifications du Condensateur »</strong>.</li>
+                  <li>Dans le corps (<code>&lt;body&gt;</code>), ajoute :
+                    <ul style="margin:0.35rem 0; padding-left:1.25rem;">
+                      <li>Un titre principal (<code>&lt;h1&gt;</code>) : <strong>« Condensateur »</strong>.</li>
+                      <li>Un sous-titre (<code>&lt;h2&gt;</code>) : <strong>« Spécifications Techniques »</strong>.</li>
+                      <li>Une table (<code>&lt;table&gt;</code>) avec des en-têtes (<code>&lt;th&gt;</code>) pour les colonnes <strong>« Propriété »</strong> et <strong>« Valeur »</strong>.</li>
+                      <li>Au moins <strong>trois lignes (<code>&lt;tr&gt;</code>)</strong> de spécifications pour un condensateur (ex. capacité, tolérance, tension maximale).</li>
+                    </ul>
+                  </li>
+                  <li>Sauvegarde et ouvre le fichier dans un navigateur pour voir le résultat.</li>
+                </ol>
+              </div>
+
+              <!-- Exercice 8 : Devoir (Remise sur Teams + Vidéo VS Code) -->
+              <div class="exercise-card devoir">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge" style="background:var(--lang); color:#FFFFFF;">EXERCICE 8 · DEVOIR</span>
+                    <strong>Remise des exercices 5, 6 et 7 sur Teams avec VS Code</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex8"> Remis !
+                  </label>
+                </div>
+                <ol class="step-list" style="margin-bottom:0.45rem;">
+                  <li>Lance le logiciel <strong>VS Code</strong> sur Windows (regarde la vidéo instructive ci-dessous au besoin).</li>
+                  <li>Copie le code des <strong>exercices 5, 6 et 7</strong> dans <strong>3 fichiers séparés</strong> (ex. <code>exercice5.html</code>, <code>exercice6.html</code>, <code>exercice7.html</code>).</li>
+                  <li>Remets les 3 fichiers sur <strong>Teams individuellement</strong>.</li>
+                </ol>
+                <div class="devoir-warning">Important : Remets les 3 fichiers séparément sur Teams — PAS dans un fichier .zip !</div>
+                <div class="video-wrap">
+                  <video controls preload="metadata">
+                    <source src="assets/vscode-demo.mp4" type="video/mp4">
+                    Ton navigateur ne supporte pas la lecture vidéo MP4.
+                  </video>
+                </div>
+              </div>
+
+              <!-- (Bonus) Exercice 9 : Responsive -->
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 9</span>
+                    <strong>HTML Responsive (Adaptation mobile &amp; écran)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex9"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.92rem; color:var(--ink);">
+                  Essaie tous les exemples sur cette page W3Schools pour apprendre à adapter une page Web aux téléphones et tablettes :
+                </p>
+                <a class="w3-link" href="https://www.w3schools.com/html/html_responsive.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/html/html_responsive.asp ↗
+                </a>
+              </div>
+
+              <!-- (Bonus) Exercice 10 : Layout -->
+              <div class="exercise-card bonus">
+                <div class="exercise-head">
+                  <div>
+                    <span class="exercise-badge solid">BONUS · EXERCICE 10</span>
+                    <strong>HTML Layout (Mise en page structurée)</strong>
+                  </div>
+                  <label class="w3-check-row" style="font-size:0.84rem; font-weight:600;">
+                    <input type="checkbox" class="ex2-check" data-ex2="h2-ex10"> Fait !
+                  </label>
+                </div>
+                <p style="margin:0 0 0.45rem; font-size:0.92rem; color:var(--ink);">
+                  Essaie tous les exemples sur cette page W3Schools pour découvrir les zones sémantiques (<code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code>) :
+                </p>
+                <a class="w3-link" href="https://www.w3schools.com/html/html_layout.asp" target="_blank" rel="noopener noreferrer">
+                  https://www.w3schools.com/html/html_layout.asp ↗
+                </a>
+              </div>
+            </div>
+
+            <div class="module-footer-nav">
+              <button class="btn" type="button" data-jump-subtab="html-exercices">← Exercices HTML 1</button>
               <button class="btn primary-mod" type="button" data-jump-subtab="html-quiz">Passer au Quiz du Module 4 →</button>
             </div>
           </div>
 
-          <!-- Sous-onglet 4.3 : Quiz Module 4 -->
+          <!-- Sous-onglet 4.4 : Quiz Module 4 -->
           <div class="subtab-pane" id="sub-html-quiz">
             <div class="quiz-block">
               <div class="quiz-header">
@@ -2083,7 +2471,7 @@
             </div>
 
             <div class="module-footer-nav">
-              <button class="btn" type="button" data-jump-subtab="html-exercices">← Retour aux exercices</button>
+              <button class="btn" type="button" data-jump-subtab="html-exercices2">← Retour aux exercices HTML 2</button>
               <button class="btn primary-mod" type="button" data-jump-mod="bilan">Voir mon Bilan final →</button>
             </div>
           </div>
@@ -2698,6 +3086,26 @@
     <a class="bouton" href="#">Survole-moi !</a>
   </div>
 </body>
+</html>`,
+      html2: `<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML 2 — Démo</title>
+</head>
+<!-- Ceci est mon body (commentaire invisible) -->
+<body style="font-family: sans-serif; padding: 12px;">
+  <div style="background:#FFF1F2; padding:10px; border-radius:8px; margin-bottom:10px;">
+    <h2 style="margin:0 0 6px;">Condensateur (dans un &lt;div&gt;)</h2>
+    <table border="1" cellpadding="6" style="border-collapse:collapse;">
+      <tr><th>Propriété</th><th>Valeur</th></tr>
+      <tr><td>Capacité</td><td>100 µF</td></tr>
+      <tr><td>Tension max</td><td>25 V</td></tr>
+    </table>
+  </div>
+  <button>Je suis un bouton!</button>
+  <label style="margin-left:8px;"><input type="checkbox" checked> Validé</label>
+</body>
 </html>`
     };
 
@@ -2720,9 +3128,34 @@
       btn.addEventListener('click', () => selectHtmlPreset(btn.dataset.htmlPreset));
     });
 
+    // Interactive UTF-8 accents demo
+    let utf8On = false;
+    const utf8Btn = document.getElementById('utf8-toggle-btn');
+    const utf8Txt = document.getElementById('utf8-sample-txt');
+    utf8Btn.addEventListener('click', () => {
+      utf8On = !utf8On;
+      utf8Txt.textContent = utf8On
+        ? 'Électronique & Résistor — ça marche !'
+        : 'Ã‰lectronique & RÃ©sistor — Ã§a ne marche pas !';
+      utf8Txt.classList.toggle('fixed', utf8On);
+      utf8Txt.classList.toggle('broken', !utf8On);
+      utf8Btn.textContent = utf8On
+        ? 'Retirer <meta charset="UTF-8">'
+        : 'Ajouter <meta charset="UTF-8">';
+    });
+
+    // Interactive Exercice 4 button demo
+    let ex4Clicks = 0;
+    const ex4DemoBtn = document.getElementById('ex4-demo-btn');
+    const ex4BtnStatus = document.getElementById('ex4-btn-status');
+    ex4DemoBtn.addEventListener('click', () => {
+      ex4Clicks += 1;
+      ex4BtnStatus.textContent = `Cliqué ${ex4Clicks} fois !`;
+    });
+
     function copyTextWithFeedback(text, msgEl) {
       const done = () => {
-        msgEl.textContent = 'Copié ! Colle-le dans le Bloc-Notes (Ctrl+V).';
+        msgEl.textContent = 'Copié ! Colle-le dans le Bloc-Notes ou VS Code (Ctrl+V).';
         setTimeout(() => { msgEl.textContent = ''; }, 3200);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -2757,26 +3190,40 @@
     });
 
     const exChecks = document.querySelectorAll('.ex-check');
+    const ex2Checks = document.querySelectorAll('.ex2-check');
     const exBadge = document.getElementById('ex-progress-badge');
     const exSubBadge = document.getElementById('ex-progress-sub');
+    const ex2Badge = document.getElementById('ex2-progress-badge');
+    const ex2SubBadge = document.getElementById('ex2-progress-sub');
     const sumEx = document.getElementById('sum-ex');
 
     function updateExProgress() {
-      let count = 0;
+      let c1 = 0;
       exChecks.forEach((chk) => {
-        if (chk.checked) count += 1;
+        if (chk.checked) c1 += 1;
         const parentItem = chk.closest('.w3-item');
         if (parentItem) parentItem.classList.toggle('checked-done', chk.checked);
       });
-      exBadge.textContent = `${count} / ${exChecks.length} complétés`;
-      exSubBadge.textContent = `${count}/${exChecks.length}`;
-      sumEx.textContent = `${count} / ${exChecks.length}`;
-      const allDone = count === exChecks.length;
-      exBadge.classList.toggle('done', allDone);
-      exSubBadge.classList.toggle('done', allDone);
+      let c2 = 0;
+      ex2Checks.forEach((chk) => {
+        if (chk.checked) c2 += 1;
+      });
+
+      exBadge.textContent = `${c1} / ${exChecks.length} complétés`;
+      exSubBadge.textContent = `${c1}/${exChecks.length}`;
+      exBadge.classList.toggle('done', c1 === exChecks.length);
+      exSubBadge.classList.toggle('done', c1 === exChecks.length);
+
+      ex2Badge.textContent = `${c2} / ${ex2Checks.length} complétés`;
+      ex2SubBadge.textContent = `${c2}/${ex2Checks.length}`;
+      ex2Badge.classList.toggle('done', c2 === ex2Checks.length);
+      ex2SubBadge.classList.toggle('done', c2 === ex2Checks.length);
+
+      sumEx.textContent = `${c1 + c2} / ${exChecks.length + ex2Checks.length}`;
     }
 
     exChecks.forEach((chk) => chk.addEventListener('change', updateExProgress));
+    ex2Checks.forEach((chk) => chk.addEventListener('change', updateExProgress));
     updateExProgress();
 
     /* ============================================================
